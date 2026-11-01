@@ -1,40 +1,29 @@
 ---
-import JournalIndex from '@/templates/JournalIndex.astro';
+import ProjectGallery from '@/components/ProjectGallery.astro';
+import { Footer } from '@/partials/Footer';
+import { frame, Navbar } from '@/partials/Navbar';
+import Base from '@/templates/Base.astro';
 ---
-<JournalIndex
-  eyebrow="Projects"
-  title="Things I am building"
-  description="Experiments that turn ideas into systems I can touch, test, and understand."
-  items={[
-    {
-      date: '2026.10.23',
-      title: 'Loomca',
-      meta: 'AI · Business assistants',
-      href: 'https://loomca.com/',
-    },
-    {
-      date: '2026.09.25',
-      title: 'News Verifier',
-      meta: 'AI · Evidence · Verification',
-      href: 'https://news-verifier-pi.vercel.app/',
-    },
-    {
-      date: '2026.08.31',
-      title: 'Open Game Arena',
-      meta: 'AI · Chess · MCP',
-      href: '/2026/08/open-game-arena-ajedrez-para-agentes-autonomos-de-ia/',
-    },
-    {
-      date: '2026.06.21',
-      title: 'Audio Split',
-      meta: 'Audio · Web tool',
-      href: '/audio-split/',
-    },
-    {
-      date: '2026.06.10',
-      title: 'EstampaPaya',
-      meta: '3D · Marketplace',
-      href: '/2026/04/estampapaya-disenar-productos-personalizados-3d/',
-    },
-  ]}
-/>
+
+<Base
+  head={{
+    title: 'Projects — Julian David',
+    description:
+      'Independent projects in AI, interactive products, and tools. Explore Loomca, EstampaPaya, and more.',
+  }}
+>
+  <Navbar active="projects" />
+  <main id="main-content" class={`${frame} py-12`}>
+    <h1 class="mb-5 text-5xl font-medium tracking-brand">
+      Projects<span class="text-accent">.</span>
+    </h1>
+    <p class="mb-10 max-w-2xl text-base text-muted dark:text-muted-dark">
+      Independent projects, ordered by relevance—not by date. AI assistants,
+      interactive products, and smaller experiments.
+    </p>
+    <section id="projects" aria-label="Project gallery">
+      <ProjectGallery />
+    </section>
+  </main>
+  <Footer />
+</Base>

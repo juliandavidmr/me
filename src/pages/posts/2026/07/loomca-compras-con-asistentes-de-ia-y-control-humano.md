@@ -1,51 +1,51 @@
 ---
-title: 'Loomca: asistentes de IA con la información de tu negocio'
-description: 'Loomca permite crear asistentes de IA para responder consultas de clientes con información del negocio, PDF y páginas web, mediante un chat compartido por enlace o integrado en tu sitio.'
+title: 'Loomca: AI assistants powered by your business information'
+description: 'Loomca lets you create AI assistants that answer customer questions using information from your business, PDFs, and web pages, through a chat shared by link or embedded on your website.'
 pubDate: '2026-07-26T12:00:00.000-05:00'
 updatedDate: '2026-10-23T17:39:00.000-05:00'
 author: 'Julian David'
-tags: ['ia', 'negocios', 'atención al cliente', 'asistentes de ia']
+tags: ['AI', 'business', 'customer support', 'AI assistants']
 images: []
 ---
 
-[Loomca](https://loomca.com/) permite crear asistentes de IA que responden consultas de clientes con la información de un negocio. El chat se puede compartir mediante un enlace o añadir a un sitio web.
+[Loomca](https://loomca.com/) lets you create AI assistants that answer customer questions using information from a business. The chat can be shared through a link or added to a website.
 
-*Actualizado el 23 de octubre de 2026 para reflejar el enfoque actual del proyecto.*
+_Updated on October 23, 2026, to reflect the project's current focus._
 
-## El problema
+## <span id="el-problema"></span>The problem
 
-Un negocio suele tener respuestas repartidas entre su web, documentos y mensajes: horarios, servicios, requisitos o condiciones. Aun así, muchas consultas terminan en una persona que vuelve a explicar lo mismo.
+A business's answers are often scattered across its website, documents, and messages: opening hours, services, requirements, or policies. Still, many questions end up with someone having to explain the same thing again.
 
-Loomca busca facilitar esas respuestas. El administrador prepara la información que el asistente puede consultar y los clientes hacen sus preguntas en un chat.
+Loomca aims to make those answers easier to find. An administrator prepares the information the assistant can consult, and customers ask questions in a chat.
 
-## Cómo funciona
+## <span id="cómo-funciona"></span>How it works
 
-El recorrido empieza con una cuenta y un asistente web. Desde el panel puedes darle un nombre, describir el negocio y preparar la información que utilizará para responder.
+The process starts with an account and a web assistant. From the dashboard, you can name it, describe the business, and prepare the information it will use to answer.
 
-Puedes escribir información directamente, añadir PDF con texto o incorporar páginas web públicas concretas. Conviene usar contenido vigente y revisar las condiciones que quieres comunicar a tus clientes.
+You can write information directly, add text-based PDFs, or include specific public web pages. Use current content and review the terms you want to communicate to your customers.
 
-Después puedes personalizar la apariencia del chat y probarlo con preguntas reales. El panel ofrece un enlace alojado en Loomca y un script para integrarlo en tu sitio web.
+You can then customize the chat's appearance and try it with real questions. The dashboard provides a link hosted by Loomca and a script to embed it on your website.
 
-Por ejemplo, un negocio de servicios puede preparar sus horarios, los requisitos de atención y sus condiciones de cancelación. El asistente consulta esa información para responder preguntas como «¿qué necesito llevar?».
+For example, a service business can prepare its hours, service requirements, and cancellation terms. The assistant consults that information to answer questions such as, “What do I need to bring?”
 
-## Para tu negocio o los de tus clientes
+## <span id="para-tu-negocio-o-los-de-tus-clientes"></span>For your business or your clients' businesses
 
-Loomca está pensado tanto para quien administra su propio negocio como para quien prepara sitios y herramientas para otros. Puedes configurar asistentes separados, cada uno con su información y sus conversaciones.
+Loomca is designed both for people managing their own business and for people building websites and tools for others. You can configure separate assistants, each with its own information and conversations.
 
-Los Teams permiten agrupar asistentes. Esa agrupación no hace que compartan automáticamente sus fuentes: cada asistente conserva su propia configuración e información.
+Teams let you group assistants. Grouping them does not automatically make them share sources: each assistant keeps its own configuration and information.
 
-## El control sigue en el negocio
+## <span id="el-control-sigue-en-el-negocio"></span>The business stays in control
 
-El administrador decide qué información utiliza el asistente y puede actualizar sus fuentes o pausar la atención. Mantener esas fuentes al día forma parte de preparar un chat útil.
+The administrator decides what information the assistant uses and can update its sources or pause service. Keeping those sources current is part of preparing a useful chat.
 
-La IA puede equivocarse o no encontrar información suficiente. Las reservas, el stock, los precios finales y otros compromisos comerciales requieren confirmación del negocio.
+AI can make mistakes or fail to find enough information. Bookings, inventory, final prices, and other commercial commitments require confirmation from the business.
 
-El objetivo es ayudar a responder consultas con información disponible, sin presentar una respuesta generada como una decisión comercial confirmada.
+The goal is to help answer questions using available information, without presenting a generated response as a confirmed business decision.
 
-## Por qué lo construí
+## <span id="por-qué-lo-construí"></span>Why I built it
 
-Me interesa reducir la distancia entre lo que un negocio ya sabe y lo que sus clientes necesitan preguntar. Un chat puede facilitar ese acceso cuando consulta información pertinente y sus límites están claros.
+I'm interested in reducing the gap between what a business already knows and what its customers need to ask. A chat can make that information easier to access when it consults relevant sources and its limits are clear.
 
-Esa es la dirección actual de Loomca: asistentes que ayudan a atender consultas, con fuentes propias y control del administrador.
+That is Loomca's current direction: assistants that help answer questions using their own sources, under the administrator's control.
 
-Puedes conocer el proyecto y empezar a preparar tu asistente en [loomca.com](https://loomca.com/).
+You can learn about the project and start preparing your assistant at [loomca.com](https://loomca.com/).

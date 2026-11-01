@@ -1,0 +1,255 @@
+---
+import { featuredProjects, otherProjects } from '@/utils/Projects';
+
+import LoomcaPreview from './LoomcaPreview.astro';
+---
+
+<div class="featured-projects">
+  {
+    featuredProjects.map((project, index) => (
+      <article class="featured-project" data-project={project.name}>
+        <div class="project-copy">
+          <p class="project-category">{project.category}</p>
+          <h3>
+            <a href={project.href}>{project.name}</a>
+          </h3>
+          <p class="project-description">{project.description}</p>
+          <div class="project-links">
+            <a href={project.href}>
+              Explore project <span aria-hidden="true">↗</span>
+            </a>
+            <a href={project.demo}>
+              Visit website <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="project-kind">Independent project</p>
+        </div>
+        <figure>
+          {project.name === 'Loomca' ? (
+            <LoomcaPreview
+              image={project.image}
+              alt={project.alt}
+              href={project.href}
+            />
+          ) : (
+            <a href={project.href} aria-label={`Explore ${project.name}`}>
+              <img
+                src={project.image}
+                alt={project.alt}
+                width="1272"
+                height="716"
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+            </a>
+          )}
+          <figcaption>
+            <a class="underline" href={project.demo}>
+              {project.caption}
+            </a>
+          </figcaption>
+        </figure>
+      </article>
+    ))
+  }
+</div>
+
+<h3 class="more-heading">More to explore<span aria-hidden="true"> /</span></h3>
+<div class="project-grid">
+  {
+    otherProjects.map((project) => (
+      <a class="small-project" href={project.href} data-project={project.name}>
+        <div class="small-image">
+          <img
+            src={project.image}
+            alt={project.alt}
+            width="1200"
+            height="675"
+            loading="lazy"
+          />
+        </div>
+        <div class="small-title">
+          <>
+            <h4>{project.name}</h4>
+            <span aria-hidden="true">↗</span>
+          </>
+        </div>
+        <p class="project-category">{project.category}</p>
+        <p class="small-description">{project.description}</p>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .featured-project {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .project-category,
+  .project-kind,
+  figcaption {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+  }
+  .project-category {
+    margin: 0 0 0.8rem;
+  }
+  h3 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 3.3vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  .project-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 36ch;
+  }
+  .project-links {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+    font-size: 0.8rem;
+  }
+  .project-links a:first-child {
+    text-decoration-color: var(--color-accent);
+  }
+  .project-kind {
+    margin-top: 1.75rem;
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  figure > a {
+    display: block;
+    overflow: hidden;
+    background: #171715;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1272 / 716;
+    object-fit: contain;
+    transition: transform 300ms ease;
+  }
+  figure > a:hover img {
+    transform: scale(1.015);
+  }
+  figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.6875rem;
+  }
+  .more-heading {
+    margin: 3rem 0 1.5rem;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .more-heading span {
+    color: var(--color-accent);
+  }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+  .small-project {
+    text-decoration: none;
+    min-width: 0;
+  }
+  .small-image {
+    overflow: hidden;
+    background: #efede7;
+    aspect-ratio: 16 / 9;
+  }
+  .small-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 300ms ease;
+  }
+  .small-project:hover img {
+    transform: scale(1.025);
+  }
+  .small-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  h4 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .small-title span {
+    color: var(--color-accent);
+  }
+  .small-project .project-category {
+    margin: 0.35rem 0;
+  }
+  .small-description {
+    font-size: 0.875rem;
+    margin: 0.4rem 0 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    .featured-project {
+      border-color: var(--color-line-dark);
+    }
+    .project-category,
+    .project-kind,
+    figcaption {
+      color: var(--color-muted-dark);
+    }
+  }
+  @media (max-width: 56.25rem) {
+    .featured-project {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .project-description {
+      max-width: 65ch;
+    }
+    .project-links {
+      margin-top: 1rem;
+    }
+    .project-kind {
+      margin-top: 1rem;
+    }
+  }
+  @media (max-width: 40rem) {
+    .featured-project {
+      padding: 2rem 0;
+    }
+    .featured-project figure {
+      grid-row: 1;
+    }
+    .project-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    figure img,
+    .small-image img {
+      transition: none;
+    }
+    figure > a:hover img,
+    .small-project:hover img {
+      transform: none;
+    }
+  }
+</style>

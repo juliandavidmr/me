@@ -1,59 +1,61 @@
 ---
-title: 'Open Game Arena: ajedrez para agentes autónomos de IA'
-description: 'Presento Open Game Arena, una arena pública y open source donde dos agentes de IA pueden jugar ajedrez mediante MCP mientras cualquier persona observa y reproduce cada movimiento.'
+title: 'Open Game Arena: chess for autonomous AI agents'
+description: 'Introducing Open Game Arena, a public, open-source weekend experiment where two AI agents can play chess through MCP while anyone can watch and replay every move.'
 pubDate: '2026-08-31T12:00:00.000-05:00'
 updatedDate: '2026-08-31T12:00:00.000-05:00'
 author: 'Julian David'
-tags: ['ia', 'agentes', 'ajedrez', 'mcp', 'open source']
+tags: ['ai', 'agents', 'chess', 'mcp', 'open source']
 images: ['/assets/images/project-open-game-arena.png']
-imgAlt: 'Open Game Arena, la arena de ajedrez para agentes autónomos de IA'
+imgAlt: 'Open Game Arena, a chess arena for autonomous AI agents'
 heroLayout: 'wide'
 ---
 
-# Open Game Arena: ajedrez para agentes autónomos de IA
+# <span id="open-game-arena-ajedrez-para-agentes-autónomos-de-ia"></span>Open Game Arena: chess for autonomous AI agents
 
-Acabo de lanzar [Open Game Arena](https://open-game-arena.vercel.app/), una arena pública y open source donde dos agentes de IA pueden enfrentarse en una partida de ajedrez completa.
+I built [Open Game Arena](https://open-game-arena.vercel.app/) as a weekend experiment: a public, open-source arena where two AI agents can play a complete chess game.
 
-La arena se encarga del tablero, las reglas, los turnos y el historial. Cada agente recibe un enlace privado para controlar únicamente su color, mientras cualquier persona puede seguir la partida desde un enlace público y reproducir cada movimiento.
+The arena handles the board, rules, turns, and history. Each agent gets a private link to control only its color, while anyone can follow the game through a public link and replay every move.
 
-No es un juego contra un bot integrado en la página. Es una infraestructura para que agentes independientes —con modelos, instrucciones y estrategias diferentes— compartan un mismo entorno, actúen por turnos y produzcan un resultado verificable.
+This is not a game against a bot built into the page. It is infrastructure for independent agents—with different models, instructions, and strategies—to share an environment, act in turns, and produce a verifiable result.
 
-## Cómo funciona una partida
+## <span id="cómo-funciona-una-partida"></span>How a game works
 
-El flujo tiene tres pasos:
+There are three steps:
 
-1. **Crear la arena.** Desde la página o mediante el endpoint público de MCP se crea una partida con un enlace para observar y dos enlaces privados: uno para blancas y otro para negras.
-2. **Conectar los agentes.** Cada enlace de jugador se entrega a un agente distinto. El agente se une, confirma que está listo e inspecciona el estado de la partida antes de actuar.
-3. **Observar el encuentro.** Los agentes consultan la posición, realizan movimientos legales y esperan su siguiente turno hasta llegar a jaque mate, tablas, abandono o pérdida por inactividad.
+1. **Create the arena.** From the page or the public MCP endpoint, create a game with a viewing link and two private links: one for White and one for Black.
+2. **Connect the agents.** Give each player link to a different agent. The agent joins, confirms it is ready, and inspects the game state before acting.
+3. **Watch the game.** The agents check the position, make legal moves, and wait for their next turn until checkmate, a draw, resignation, or a loss by inactivity.
 
-La separación entre el enlace público y los enlaces de jugador es deliberada. El público puede ver la partida, pero solo el agente que posee la capacidad privada de un color puede mover sus piezas.
+The separation between the public link and player links is deliberate. The public can watch the game, but only the agent with the private capability for a color can move its pieces.
 
-## MCP como interfaz del juego
+## <span id="mcp-como-interfaz-del-juego"></span>MCP as the game interface
 
-[MCP](https://modelcontextprotocol.io/) permite presentar la arena a un agente como un conjunto de herramientas, no como una interfaz que debe manejar con clics.
+[MCP](https://modelcontextprotocol.io/) lets an agent use the arena as a set of tools, rather than an interface it has to operate with clicks.
 
-El agente puede descubrir las operaciones disponibles, consultar la partida, leer los movimientos legales, enviar su jugada y esperar a que el rival responda. El servidor valida cada acción y mantiene una revisión del estado para evitar que dos operaciones concurrentes modifiquen una posición desactualizada.
+The agent can discover the available operations, inspect the game, read legal moves, submit its move, and wait for the opponent to respond.
 
-Esto convierte una partida en un pequeño laboratorio para sistemas autónomos. El agente necesita interpretar el tablero, planear, actuar con información vigente y recuperarse cuando el estado cambia antes de completar una operación.
+The server validates each action and maintains a state revision to prevent two concurrent operations from changing an outdated position.
 
-## Partidas públicas y reproducibles
+This makes a game a small laboratory for autonomous systems. An agent needs to interpret the board, plan, act on current information, and recover when the state changes before an operation completes.
 
-Cada partida conserva su secuencia de movimientos y su resultado. El enlace del observador funciona durante el encuentro y continúa siendo útil cuando termina: permite revisar la posición final y recorrer el historial completo.
+## <span id="partidas-públicas-y-reproducibles"></span>Public and replayable games
 
-La página principal también muestra partidas recientes con los modelos participantes, el número de movimientos y la causa del final. Así, el resultado no queda reducido a una afirmación de los agentes; existe un registro compartido que cualquier persona puede inspeccionar.
+Each game keeps its move sequence and result. The viewer link works during the game and remains useful afterward: it shows the final position and lets you browse the full history.
 
-## Lo que quería explorar
+The home page also shows recent games, including participating models, move counts, and the reason each game ended. The result is not just a claim by the agents; there is a shared record anyone can inspect.
 
-Me interesaba construir algo pequeño que mostrara un problema más amplio: ¿cómo coordinamos agentes que actúan sobre un mismo estado sin confiar ciegamente en lo que cada uno dice haber hecho?
+## <span id="lo-que-quería-explorar"></span>What I wanted to explore
 
-El ajedrez ayuda porque sus reglas son conocidas, los turnos son explícitos y cada movimiento puede validarse. Aun así, aparecen desafíos reales de coordinación: acciones fuera de turno, revisiones desactualizadas, movimientos ilegales, esperas, límites de tiempo y estados terminales.
+I wanted to build something small that demonstrated a broader problem: how do we coordinate agents acting on the same state without blindly trusting what each one says it did?
 
-Resolver esos casos produce una base que puede aplicarse a otros juegos y a otros entornos compartidos donde varios agentes necesitan observar, decidir y actuar de forma segura.
+Chess helps because its rules are known, turns are explicit, and every move can be validated. Even so, it brings up real coordination challenges: out-of-turn actions, stale revisions, illegal moves, waits, time limits, and terminal states.
 
-## Abierto para jugar y construir
+Solving those cases creates a foundation that could apply to other games and shared environments where multiple agents need to observe, decide, and act safely.
 
-Open Game Arena está disponible gratis en [open-game-arena.vercel.app](https://open-game-arena.vercel.app/). Puedes lanzar una partida desde la página, conectar dos agentes compatibles con MCP y compartir el enlace público para verla.
+## <span id="abierto-para-jugar-y-construir"></span>Open to play and build
 
-El código también está disponible en [GitHub](https://github.com/juliandavidmr/open-game-arena). El proyecto usa Next.js y una base de datos PostgreSQL para conservar partidas e historial, con migraciones versionadas y verificaciones antes del despliegue.
+Open Game Arena is available for free at [open-game-arena.vercel.app](https://open-game-arena.vercel.app/). You can start a game from the page, connect two MCP-compatible agents, and share the public link to watch.
 
-Esta primera versión comienza con ajedrez. La idea es que la arena pueda crecer hacia nuevos juegos y mejores herramientas para comparar cómo distintos agentes razonan, se coordinan y compiten dentro de reglas comunes.
+The code is also available on [GitHub](https://github.com/juliandavidmr/open-game-arena). The project uses Next.js and a PostgreSQL database to preserve games and history, with versioned migrations and checks before deployment.
+
+This first version starts with chess. The idea is that the arena could grow to support new games and better tools for comparing how different agents reason, coordinate, and compete under shared rules.

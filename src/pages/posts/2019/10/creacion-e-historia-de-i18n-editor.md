@@ -1,13 +1,40 @@
 ---
-title: "Creación e historia de i18n-editor"
-description: "i18n-editor es una herramienta para edición de recursos de traducción en formato JSON. La administración centralizada de recursos de traducción muchas veces resulta ser una tarea muy compleja. Una actividad tan sencilla como corregir una pa"
-pubDate: "2019-10-21T10:56:00.003-05:00"
-updatedDate: "2023-08-08T10:58:44.814-05:00"
-author: "Julian David"
-tags: ["reflexión"]
-originalUrl: "https://www.iamjuliand.com/2019/10/creacion-e-historia-de-i18n-editor.html"
-bloggerId: "8509066743879538880"
+title: 'The story behind i18n-editor'
+description: 'How I built i18n-editor, a JSON translation-resource editor, to simplify multilingual updates and manage translations in one place.'
+pubDate: '2019-10-21T10:56:00.003-05:00'
+updatedDate: '2023-08-08T10:58:44.814-05:00'
+author: 'Julian David'
+tags: ['reflection']
+originalUrl: 'https://www.iamjuliand.com/2019/10/creacion-e-historia-de-i18n-editor.html'
+bloggerId: '8509066743879538880'
 commentsCount: 0
 images: []
 ---
-<a href="https://github.com/juliandavidmr/i18n-editor">i18n-editor</a> es una herramienta para edición de recursos de traducción en formato JSON.<br /><br />La administración centralizada de recursos de traducción muchas veces resulta ser una tarea muy compleja. Una actividad tan sencilla como corregir una palabra en un idioma determinado y tener que actualizar el texto en todos los demás idiomas puede demandar bastante tiempo, terminando así en la ejecución de una tarea que no debería tomar mucho tiempo.<br /><br />Dado lo anterior, empecé usando herramientas (públicas y de pago), estas no se adaptaban completamente a mis necesidades, excepto <a href="https://www.codeandweb.com/babeledit">babeledit</a>. Usé babeledit en el periodo de prueba gratis, despues de terminar el Trial pensé: "Yo puedo crear e implementar un sistema que posea las funciones básicas de babeledit". La chispa se encendió e inicié de una vez por todas creando un sitio web con <a href="https://angular.io/">Angular</a>. En cuestión de unas pocas horas ya disponía de una base funcional para edición de recursos, sin embargo la interface visual de ese momento era con 0% de CSS, parecía un sitio de los años 2000 😅.<br /><br />Despues de algunos días de uso excesivo de i18n-editor durante mi trabajo, hice varios ajustes y mejoras, y lo mas importante es que mi productividad mejoró considerablemente; ya no tenía que dividir mi pantalla en segmentos de 10 pestañas de <a href="https://code.visualstudio.com" target="_blank">VSCode</a> en paralelo para poder visualizar/editar cada archivo JSON (inclusive un monitor ultra-wide quedaba pequeña), ahora i18n-editor me permitía abrir una sola ventana para realizar la misma operación (y solo ocupaba la mitad o menos del espacio del monitor) 😻.<br /><br />Al ver que esta herramienta resultaba muy útil, decidí difundir dentro de mi circulo de compañeros esta herramienta. Recibí varios comentarios constructivos e inclusive más adelante llegaría el primer contribuidor que le daría soporte a la carga de archivos de Excel.<br /><br />Finalmente, escribo este primer post para dar a conocer el inicio de esta historia e invitar a todos aquellos que deseen contribuir y usar libremente <a href="https://github.com/juliandavidmr/i18n-editor">i18n-editor</a>.<span><a name='more'></a></span><div><blockquote>Gracias por leer 👋. Déjame saber tu opinión, duda o sugerencia en los comentarios 👇.</blockquote></div>
+
+[i18n-editor](https://github.com/juliandavidmr/i18n-editor) is a tool for editing translation resources in JSON format.
+
+Managing translation resources centrally can be a complicated task. Even something as simple as correcting a word in one language and updating it across all the others can take a lot of time.
+
+That can turn a task that should be quick into a much longer one.
+
+Because of that, I started trying public and paid tools. None fully met my needs, except [BabelEdit](https://www.codeandweb.com/babeledit). I used it during its free trial.
+
+When the trial ended, I thought: "I can create and build a system with BabelEdit's basic features."
+
+That spark got me started. I immediately began building a website with [Angular](https://angular.io/). Within a few hours, I had a functional foundation for editing resources.
+
+The visual interface, though, had 0% CSS—it looked like a site from the 2000s 😅.
+
+After using i18n-editor heavily at work for a few days, I made several adjustments and improvements. Most importantly, my productivity improved considerably.
+
+I no longer had to split my screen into ten side-by-side [VS Code](https://code.visualstudio.com) tabs to view and edit each JSON file (even an ultrawide monitor felt too small).
+
+With i18n-editor, I could do the same work in a single window that took up half—or less—of the screen 😻.
+
+Seeing how useful the tool was, I decided to share it with my circle of colleagues. I received constructive feedback, and later the first contributor joined, adding support for loading Excel files.
+
+I'm writing this first post to share the beginning of this story and invite anyone interested to use and contribute to [i18n-editor](https://github.com/juliandavidmr/i18n-editor).
+
+<span><a name='more'></a></span>
+
+> Thanks for reading 👋. Let me know your thoughts, questions, or suggestions in the comments 👇.

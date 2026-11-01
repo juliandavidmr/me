@@ -33,6 +33,16 @@ export default defineConfig({
   integrations: [react(), mdx(), sitemap(), robotsTxt()],
   vite: {
     optimizeDeps: {
+      // Prebundle the worker renderer and actions together to avoid stale chunks and duplicate React instances.
+      include: [
+        'react',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        'react-dom',
+        'react-dom/server',
+        'astro/actions/runtime/entrypoints/route.js',
+        'astro/actions/runtime/entrypoints/server.js',
+      ],
       exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util'],
     },
     plugins: [tailwindcss()],

@@ -1,0 +1,59 @@
+export const featuredProjects = [
+  {
+    name: 'Loomca',
+    category: 'AI · Business assistants',
+    description:
+      'Turning business information into useful conversations. AI assistants with their own sources, a shareable chat, and human control.',
+    image: '/assets/projects/loomca.jpg',
+    alt: 'Loomca public website introducing business AI assistants',
+    caption: 'Public website · captured from loomca.com',
+    href: '/2026/07/loomca-compras-con-asistentes-de-ia-y-control-humano/',
+    demo: 'https://loomca.com/',
+  },
+  {
+    name: 'EstampaPaya',
+    category: '3D · Product customization',
+    description:
+      'From an idea to a clearer quote. A 3D configurator that helps people visualize personalized products before contacting a print workshop.',
+    image: '/assets/projects/estampapaya.jpg',
+    alt: 'EstampaPaya 3D T-shirt configurator with product and design controls',
+    caption: 'Public configurator · no uploaded customer design',
+    href: '/2026/04/estampapaya-disenar-productos-personalizados-3d/',
+    demo: 'https://www.estampapaya.com/',
+  },
+];
+
+export const otherProjects = [
+  {
+    name: 'News Verifier',
+    category: 'AI · Evidence',
+    description: 'Check claims against traceable evidence.',
+    image: '/assets/images/project-news-verifier.png',
+    alt: 'News Verifier project cover',
+    href: 'https://news-verifier-pi.vercel.app/',
+  },
+  {
+    name: 'Audio Split',
+    category: 'Audio · Browser tool',
+    description: 'Split long audio locally with silence-aware cuts.',
+    image: '/assets/projects/audio-split.jpg',
+    alt: 'Audio Split interface for choosing and splitting an audio file',
+    href: '/audio-split/',
+  },
+  {
+    name: 'Open Game Arena',
+    category: 'Weekend project · AI agents',
+    description: 'An observable chess arena for autonomous AI agents.',
+    image: '/assets/images/project-open-game-arena.png',
+    alt: 'Open Game Arena project cover',
+    href: '/2026/08/open-game-arena-ajedrez-para-agentes-autonomos-de-ia/',
+  },
+  {
+    name: 'Vocabulary Maze',
+    category: 'Game · Language learning',
+    description: 'A daily maze for exploring meaning and pronunciation.',
+    image: '/assets/projects/vocabulary-maze.jpg',
+    alt: 'Vocabulary Maze daily word puzzle',
+    href: '/games/vocabulary-maze/',
+  },
+];

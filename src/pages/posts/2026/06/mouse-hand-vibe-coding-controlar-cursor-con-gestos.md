@@ -1,10 +1,10 @@
 ---
-title: 'Mouse Hand: controlar el cursor con gestos de la mano'
-description: 'Cómo construí Mouse Hand, un experimento de vibe coding para controlar el cursor del computador con una webcam, detección de manos e instrucciones nativas del sistema.'
+title: 'Mouse Hand: Controlling the Cursor with Hand Gestures'
+description: 'How I built Mouse Hand, a vibe-coding experiment for controlling a computer cursor with a webcam, hand detection, and native system commands.'
 pubDate: '2026-06-21T10:00:00.000-05:00'
 updatedDate: '2026-06-21T10:00:00.000-05:00'
 author: 'Julian David'
-tags: ['vibe coding', 'tauri', 'svelte', 'tensorflow', 'computer vision', 'ia']
+tags: ['vibe coding', 'tauri', 'svelte', 'tensorflow', 'computer vision', 'ai']
 images:
   [
     'https://raw.githubusercontent.com/juliandavidmr/mouse-hand/main/screenshot.png',
@@ -14,134 +14,138 @@ repoUrl: 'https://github.com/juliandavidmr/mouse-hand'
 
 # Mouse Hand
 
-Mouse Hand es un pequeño experimento de escritorio que permite controlar el cursor del computador usando gestos de la mano frente a la webcam.
+Mouse Hand is a small desktop experiment that lets you control your computer's cursor with hand gestures in front of a webcam.
 
-La idea nació como parte de mi nuevo proyecto de **vibe coding**: construir prototipos rápidos, curiosos y funcionales usando IA como compañera de programación, sin perder de vista la experiencia real del usuario.
+The idea came from my new **vibe coding** project: building quick, curious, functional prototypes with AI as a programming partner, without losing sight of the real user experience.
 
-En este caso quería probar algo muy concreto:
+Here, I wanted to explore one specific question:
 
-> ¿Qué tan lejos puedo llegar si combino una webcam, detección de manos y comandos nativos del sistema para mover el cursor?
+> How far can I get by combining a webcam, hand detection, and native system commands to move the cursor?
 
-El resultado fue una app compacta que detecta la mano, sigue el dedo índice y traduce algunos gestos simples en acciones del mouse.
+The result is a compact app that detects a hand, tracks the index finger, and translates a few simple gestures into mouse actions.
 
-![Mouse Hand mostrando un diagrama virtual de la mano y controles compactos](https://raw.githubusercontent.com/juliandavidmr/mouse-hand/master/screenshot.png)
+![Mouse Hand showing a virtual hand diagram and compact controls](https://raw.githubusercontent.com/juliandavidmr/mouse-hand/master/screenshot.png)
 
-## La idea
+## <span id="la-idea"></span>The idea
 
-No quería reemplazar el mouse ni el trackpad.
+I wasn't trying to replace the mouse or trackpad.
 
-Mouse Hand nació más bien como una exploración sobre interfaces físicas: esas interacciones donde el cuerpo se vuelve parte directa del sistema.
+Mouse Hand began as an exploration of physical interfaces: interactions where the body becomes a direct part of the system.
 
-El primer objetivo era sencillo:
+The first goal was simple:
 
-- Levantar el dedo índice.
-- Mover la mano.
-- Ver el cursor moverse en pantalla.
+- Raise the index finger.
+- Move the hand.
+- Watch the cursor move on screen.
 
-Pero apenas eso empezó a funcionar, el prototipo pidió más:
+Once that started working, the prototype raised more questions:
 
-- ¿Y si cerrar la mano activara el modo puntero?
-- ¿Y si juntar el índice y el pulgar hiciera click?
-- ¿Y si mantener ese gesto permitiera arrastrar y soltar?
-- ¿Y si la app mostrara en tiempo real lo que el modelo estaba entendiendo?
+- What if closing the hand activated pointer mode?
+- What if bringing the index finger and thumb together clicked?
+- What if holding that gesture allowed drag and drop?
+- What if the app showed, in real time, what the model was detecting?
 
-Ahí Mouse Hand empezó a sentirse como algo más que una prueba técnica.
+That was when Mouse Hand started to feel like more than a technical test.
 
-## Cómo funciona
+## <span id="cómo-funciona"></span>How it works
 
-Mouse Hand usa [`@tensorflow-models/hand-pose-detection`](https://github.com/tensorflow/tfjs-models/tree/master/hand-pose-detection) con [MediaPipe Hands](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) para detectar 21 puntos clave de la mano desde la cámara.
+Mouse Hand uses [`@tensorflow-models/hand-pose-detection`](https://github.com/tensorflow/tfjs-models/tree/master/hand-pose-detection) with [MediaPipe Hands](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker).
 
-La app se concentra principalmente en tres cosas:
+Together, they detect 21 hand keypoints from the camera.
 
-- La punta del dedo índice para mover el cursor.
-- La distancia entre el pulgar y el índice para detectar el gesto de pinza.
-- La posición de las articulaciones para saber si la mano está cerrada con el índice levantado.
+The app focuses mainly on three things:
 
-Cuando el gesto es válido, la interfaz envía las coordenadas a [Tauri](https://tauri.app/). Desde el lado nativo, la app mueve el cursor real del sistema usando [Enigo](https://github.com/enigo-rs/enigo).
+- The tip of the index finger, to move the cursor.
+- The distance between the thumb and index finger, to detect a pinch.
+- Joint positions, to tell whether the hand is closed with the index finger raised.
 
-## Gestos
+When a gesture is valid, the interface sends its coordinates to [Tauri](https://tauri.app/). On the native side, the app moves the system's actual cursor using [Enigo](https://github.com/enigo-rs/enigo).
 
-| Gesto                                       | Acción             |
-| ------------------------------------------- | ------------------ |
-| Mano cerrada + índice levantado             | Mover el puntero   |
-| Índice + pulgar completamente juntos        | Click / mouse down |
-| Mantener la pinza mientras se mueve la mano | Arrastrar          |
-| Soltar la pinza                             | Mouse up / soltar  |
+## <span id="gestos"></span>Gestures
 
-El gesto de pinza es intencionalmente estricto.
+| Gesture                              | Action             |
+| ------------------------------------ | ------------------ |
+| Closed hand + raised index finger    | Move the pointer   |
+| Index finger + thumb fully touching  | Click / mouse down |
+| Hold the pinch while moving the hand | Drag               |
+| Release the pinch                    | Mouse up / release |
 
-No quería que la app hiciera clicks accidentales cada vez que los dedos estuvieran cerca, así que el sistema espera hasta que el índice y el pulgar estén realmente juntos.
+The pinch gesture is intentionally strict.
 
-## La interfaz
+I didn't want the app to click accidentally whenever the fingers were close, so it waits until the index finger and thumb are actually touching.
 
-La interfaz es pequeña porque Mouse Hand se comporta más como una utilidad que como un dashboard.
+## <span id="la-interfaz"></span>The interface
 
-Incluye:
+The interface is small because Mouse Hand behaves more like a utility than a dashboard.
 
-- Un diagrama grande de la mano detectada.
-- Una vista compacta de la cámara.
-- Controles para activar o desactivar puntero y click.
-- Un slider para ajustar la velocidad.
-- Estado en vivo del gesto y la confianza del modelo.
+It includes:
 
-El diagrama de la mano terminó siendo una de las partes más útiles del proyecto.
+- A large diagram of the detected hand.
+- A compact camera view.
+- Controls to enable or disable pointer movement and clicking.
+- A speed slider.
+- Live gesture status and model confidence.
 
-Cuando trabajas con visión por computador, muchas veces el problema no es que el modelo falle, sino que tú no sabes exactamente qué está viendo. Visualizar los puntos de la mano hizo mucho más fácil ajustar los gestos y entender por qué algunas interacciones se sentían raras.
+The hand diagram turned out to be one of the most useful parts of the project.
 
-## Stack técnico
+With computer vision, the problem is often not that the model fails, but that you don't know exactly what it sees. Visualizing the hand points made it much easier to tune gestures and understand why some interactions felt odd.
 
-- **[Tauri](https://tauri.app/)** para la app de escritorio y los comandos nativos.
-- **[SvelteKit](https://svelte.dev/docs/kit/introduction)** para la interfaz.
-- **[Bun](https://bun.sh/)** para el entorno de desarrollo.
-- **[TensorFlow.js hand pose detection](https://github.com/tensorflow/tfjs-models/tree/master/hand-pose-detection)** para el seguimiento de la mano.
-- **[MediaPipe Hands](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker)** como modelo de detección.
-- **[Rust](https://www.rust-lang.org/) + [Enigo](https://github.com/enigo-rs/enigo)** para mover el mouse, hacer click, mouse down y mouse up.
+## <span id="stack-técnico"></span>Technical stack
 
-## Lo que aprendí
+- **[Tauri](https://tauri.app/)** for the desktop app and native commands.
+- **[SvelteKit](https://svelte.dev/docs/kit/introduction)** for the interface.
+- **[Bun](https://bun.sh/)** for the development environment.
+- **[TensorFlow.js hand pose detection](https://github.com/tensorflow/tfjs-models/tree/master/hand-pose-detection)** for hand tracking.
+- **[MediaPipe Hands](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker)** as the detection model.
+- **[Rust](https://www.rust-lang.org/) + [Enigo](https://github.com/enigo-rs/enigo)** to move the mouse, click, and send mouse-down and mouse-up actions.
 
-La parte difícil no fue detectar una mano.
+## <span id="lo-que-aprendí"></span>What I learned
 
-Lo difícil fue hacer que los gestos se sintieran intencionales.
+The hard part wasn't detecting a hand.
 
-Pequeños detalles cambiaron mucho la experiencia:
+It was making the gestures feel intentional.
 
-- Suavizar el movimiento para evitar saltos.
-- Agregar control de velocidad.
-- Hacer menos sensible el gesto de pinza.
-- Usar mouse down y mouse up en lugar de solo click, para permitir arrastrar y soltar.
-- Mostrar los puntos detectados para depurar lo que el modelo entendía.
+A few small details made a big difference:
 
-Este tipo de proyectos me gusta porque obligan a cerrar el ciclo completo: cámara, mano, puntos clave, gesto, acción nativa y respuesta visual.
+- Smoothing movement to prevent jumps.
+- Adding speed control.
+- Making the pinch gesture less sensitive.
+- Using mouse-down and mouse-up instead of a simple click, so drag and drop would work.
+- Showing detected points to debug what the model understood.
 
-No se queda solo en una demo bonita. Se siente en el cuerpo.
+I like projects like this because they make you close the whole loop: camera, hand, keypoints, gesture, native action, and visual feedback.
 
-## Por qué entra en mi proyecto de vibe coding
+It goes beyond a polished demo. You can feel it in your body.
 
-Para mí, vibe coding no es pedirle a la IA que haga todo y aceptar el primer resultado.
+## <span id="por-qué-entra-en-mi-proyecto-de-vibe-coding"></span>Why it fits my vibe-coding project
 
-Es usarla como una forma de acelerar exploraciones, probar ideas extrañas y mantener el flujo creativo mientras sigo tomando decisiones de producto, diseño e implementación.
+For me, vibe coding isn't asking AI to do everything and accepting the first result.
 
-Mouse Hand encaja perfecto en esa búsqueda porque mezcla varias capas:
+It's a way to speed up exploration, try unusual ideas, and keep the creative flow going while I continue making product, design, and implementation decisions.
 
-- Una idea fácil de explicar.
-- Un reto técnico interesante.
-- Una interfaz pequeña pero útil.
-- Una interacción que se puede probar inmediatamente.
-- Un resultado imperfecto, pero tangible.
+Mouse Hand fits that exploration because it brings together:
 
-Esa es la clase de prototipo que quiero construir más seguido: proyectos que empiezan como una pregunta y terminan como algo que puedo usar, tocar, romper y mejorar.
+- An idea that's easy to explain.
+- An interesting technical challenge.
+- A small but useful interface.
+- An interaction you can try right away.
+- An imperfect but tangible result.
 
-## Código
+That's the kind of prototype I want to build more often: projects that start as a question and end as something I can use, touch, break, and improve.
 
-El código está disponible en [GitHub](https://github.com/):
+## <span id="código"></span>Code
+
+The code is available on [GitHub](https://github.com/):
 
 [github.com/juliandavidmr/mouse-hand](https://github.com/juliandavidmr/mouse-hand)
 
-Para ejecutarlo localmente:
+To run it locally:
 
 ```bash
 bun install
 bun run tauri dev
 ```
 
-En [macOS](https://www.apple.com/macos/), la app necesita [permiso de cámara](https://support.apple.com/guide/mac-help/control-access-to-the-camera-on-mac-mchlf6d108da/mac) y [permiso de Accesibilidad](https://support.apple.com/guide/mac-help/allow-accessibility-apps-to-access-your-mac-mh43185/mac) para poder controlar el cursor del sistema.
+On [macOS](https://www.apple.com/macos/), the app needs [camera permission](https://support.apple.com/guide/mac-help/control-access-to-the-camera-on-mac-mchlf6d108da/mac).
+
+It also needs [Accessibility permission](https://support.apple.com/guide/mac-help/allow-accessibility-apps-to-access-your-mac-mh43185/mac) to control the system cursor.

@@ -1,8 +1,8 @@
 export const AppConfig = {
   site_name: 'Julian David',
-  title: '¡Hola! Soy Julian',
+  title: 'Julian David — AI Product Engineer',
   description:
-    'A public journal about ideas, systems, experiments, projects, and learning.',
+    'AI-powered tools, interactive products, and the decisions behind them. Explore independent projects by Julian David, AI Product Engineer.',
   author: 'Julian David',
   locale_region: 'en-us',
   locale: 'en',

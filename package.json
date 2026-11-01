@@ -10,7 +10,9 @@
     "clean": "rimraf dist",
     "lint": "eslint --ext .js,.jsx,.ts,.tsx,.astro .",
     "build-types": "tsc --noEmit --pretty",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "test:portfolio": "node --test tests/portfolio.test.mjs",
+    "test:preview": "node --experimental-strip-types --test tests/loomca-preview.test.mjs"
   },
   "devDependencies": {
     "@astrojs/react": "^6.0.0",

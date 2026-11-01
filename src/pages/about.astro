@@ -1,12 +1,42 @@
 ---
-import JournalIndex from '@/templates/JournalIndex.astro';
+import { Footer } from '@/partials/Footer';
+import { frame, Navbar } from '@/partials/Navbar';
+import Base from '@/templates/Base.astro';
 ---
-<JournalIndex
-  eyebrow="About"
-  title="I build to understand"
-  description="I am Julian David, an engineer documenting ideas, systems, experiments, projects, and learning in public."
-  items={[
-    { date: 'NOW', title: 'Building EstampaPaya', meta: 'Current focus' },
-    { date: 'ALWAYS', title: 'Thinking, writing, and learning in public', meta: 'Practice' },
-  ]}
-/>
+
+<Base
+  head={{
+    title: 'About — Julian David, AI Product Engineer',
+    description:
+      'Julian David builds AI-powered tools and interactive products, and writes about the decisions and lessons behind them.',
+  }}
+>
+  <Navbar active="about" />
+  <main id="main-content" class={`${frame} py-12`}>
+    <h1 class="mb-8 text-5xl font-medium tracking-brand">
+      I’m Julian<span class="text-accent">.</span>
+    </h1>
+    <div class="max-w-2xl space-y-6 text-lg leading-copy">
+      <p>
+        I’m an AI Product Engineer interested in turning complex workflows into
+        useful software.
+      </p>
+      <p>
+        My independent projects include Loomca, which connects business
+        information with AI assistants, and EstampaPaya, which explores product
+        customization in 3D.
+      </p>
+      <p>
+        I also build smaller tools and games. They give me room to explore an
+        idea, test an interaction, and learn something I can bring to the next
+        project.
+      </p>
+      <p>
+        This site brings that work together with the decisions, limitations, and
+        lessons behind it.
+      </p>
+      <a class="inline-block" href="/projects/">Explore my projects ↗</a>
+    </div>
+  </main>
+  <Footer />
+</Base>

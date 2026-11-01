@@ -26,7 +26,6 @@
     "jsx": "react-jsx",
     "isolatedModules": true,
     "types": ["astro/client"],
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }

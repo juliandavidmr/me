@@ -1,97 +1,97 @@
 ---
-title: "EstampaPaya: Diseñar productos personalizados en 3D antes de cotizar"
-description: "Cómo construí EstampaPaya, una plataforma para conectar clientes y talleres de estampado mediante configuradores 3D interactivos y solicitudes de cotización más precisas."
-pubDate: "2026-04-07T10:00:00.000-05:00"
-updatedDate: "2026-06-10T23:00:00.000-05:00"
-author: "Julian David"
-tags: ["startup","3d","impresión","marketplace","astro"]
-images: ["/assets/journal/estampapaya.png"]
+title: 'EstampaPaya: design custom products in 3D before requesting a quote'
+description: 'How I built EstampaPaya, a platform connecting customers and print shops through interactive 3D configurators and clearer quote requests.'
+pubDate: '2026-04-07T10:00:00.000-05:00'
+updatedDate: '2026-06-10T23:00:00.000-05:00'
+author: 'Julian David'
+tags: ['startup', '3D', 'printing', 'marketplace', 'Astro']
+images: ['/assets/journal/estampapaya.png']
 ---
 
 # EstampaPaya
 
-Durante años vi cómo se repetía el mismo problema en los talleres de estampado y personalización: los clientes tienen una idea en la cabeza, pero les resulta difícil explicarla correctamente.
+For years, I saw the same problem come up in print and customization shops: customers have an idea in mind, but struggle to explain it clearly.
 
-Las conversaciones terminan llenas de mensajes, imágenes de referencia, capturas de pantalla y preguntas que se repiten una y otra vez:
+Conversations fill up with messages, reference images, screenshots, and questions that keep coming up:
 
-- ¿Dónde va el diseño?
-- ¿Qué tamaño tendrá?
-- ¿Cuántos colores incluye?
-- ¿Cómo se verá el producto terminado?
+- Where will the design go?
+- What size will it be?
+- How many colors does it include?
+- What will the finished product look like?
 
-La consecuencia es simple: cotizaciones lentas, errores de comunicación y clientes que no siempre reciben lo que imaginaban.
+The result is simple: slow quotes, communication errors, and customers who do not always get what they imagined.
 
-## La idea
+## <span id="la-idea"></span>The idea
 
-EstampaPaya nació con un objetivo concreto:
+EstampaPaya started with a clear goal:
 
-> Permitir que cualquier persona diseñe un producto personalizado en 3D antes de solicitar una cotización.
+> Let anyone design a custom product in 3D before requesting a quote.
 
-En lugar de intercambiar decenas de mensajes, el usuario puede visualizar el producto, personalizarlo y compartir una representación mucho más clara de lo que desea fabricar.
+Instead of exchanging dozens of messages, users can preview a product, customize it, and share a much clearer representation of what they want to make.
 
-## Qué construí
+## <span id="qué-construí"></span>What I built
 
-La plataforma combina varios componentes:
+The platform brings together several components:
 
-- Configuración visual de productos.
-- Visualización 3D en tiempo real.
-- Catálogo de talleres y negocios.
-- Solicitudes de cotización estructuradas.
-- Flujo de contacto entre cliente y proveedor.
+- Visual product configuration.
+- Real-time 3D visualization.
+- A directory of print shops and businesses.
+- Structured quote requests.
+- A contact flow between customer and supplier.
 
-El objetivo nunca fue reemplazar a los talleres, sino ayudarlos a recibir solicitudes mejor definidas.
+The goal was never to replace print shops, but to help them receive better-defined requests.
 
-## El reto técnico
+## <span id="el-reto-técnico"></span>The technical challenge
 
-La parte más interesante del proyecto fue la visualización 3D.
+The most interesting part of the project was the 3D visualization.
 
-No quería limitarme a mostrar imágenes estáticas. La experiencia debía permitir que el usuario entendiera cómo se vería realmente su diseño sobre el producto final.
+I did not want to limit the experience to static images. Users needed to understand how their design would actually look on the finished product.
 
-Esto implicó trabajar en:
+This meant working on:
 
-- Renderizado web en tiempo real.
-- Modelos 3D optimizados.
-- Aplicación dinámica de diseños.
-- Experiencias responsivas para dispositivos móviles.
-- Rendimiento suficiente para usuarios sin equipos potentes.
+- Real-time web rendering.
+- Optimized 3D models.
+- Dynamic design application.
+- Responsive experiences for mobile devices.
+- Enough performance for users without powerful hardware.
 
-## Lo que aprendí
+## <span id="lo-que-aprendí"></span>What I learned
 
-EstampaPaya me dejó varias lecciones importantes.
+EstampaPaya taught me several important lessons.
 
-La primera es que construir un producto suele ser la parte más fácil.
+Building a product is often the easiest part.
 
-La parte difícil es conseguir que las personas regresen.
+The hard part is getting people to come back.
 
-En productos relacionados con personalización o manufactura, la frecuencia de uso es naturalmente baja. Muchas personas necesitan el servicio una sola vez, resuelven su necesidad y desaparecen.
+For products related to customization or manufacturing, usage naturally happens infrequently. Many people need the service only once, solve their need, and disappear.
 
-Eso obliga a pensar menos en retención tradicional y más en:
+That means thinking less about traditional retention and more about:
 
-- Adquisición de usuarios.
+- User acquisition.
 - SEO.
-- Distribución.
-- Alianzas comerciales.
-- Conversión.
+- Distribution.
+- Business partnerships.
+- Conversion.
 
-## Qué haría diferente
+## <span id="qué-haría-diferente"></span>What I would do differently
 
-Si comenzara de nuevo, dedicaría menos tiempo a desarrollar funcionalidades avanzadas y más a validar la demanda desde el primer día.
+If I started again, I would spend less time building advanced features and more time validating demand from day one.
 
-También invertiría antes en:
+I would also invest earlier in:
 
-- Entrevistas con talleres.
-- Analítica de comportamiento.
-- Experimentos de conversión.
-- Estrategias de adquisición.
+- Interviews with print shops.
+- Behavioral analytics.
+- Conversion experiments.
+- Acquisition strategies.
 
-## Estado actual
+## <span id="estado-actual"></span>Current status
 
-EstampaPaya está disponible en [estampapaya.com](https://www.estampapaya.com/). Allí puedes explorar la plataforma, personalizar productos en 3D y solicitar cotizaciones.
+EstampaPaya is available at [estampapaya.com](https://www.estampapaya.com/). There, you can explore the platform, customize products in 3D, and request quotes.
 
-Para mí, el proyecto también representa algo más importante que una plataforma de estampado.
+For me, the project also represents something more than a printing platform.
 
-Fue una oportunidad para explorar la visualización 3D, la experiencia de usuario, los marketplaces y la validación de productos en un contexto real.
+It was an opportunity to explore 3D visualization, user experience, marketplaces, and product validation in a real-world context.
 
-Más que un producto terminado, EstampaPaya fue un laboratorio en el que pude aprender cómo interactúan las personas con las herramientas de personalización digital.
+More than a finished product, EstampaPaya was a laboratory where I could learn how people interact with digital customization tools.
 
-Y esas lecciones siguen siendo útiles en cada proyecto que construyo hoy.
+Those lessons are still useful in every project I build today.

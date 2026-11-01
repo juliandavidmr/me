@@ -7,17 +7,20 @@ type NavbarProps = {
 const frame = 'mx-auto w-full max-w-page px-4.5 sm:px-10 tablet:px-15';
 
 const NavbarItems = [
-  { label: 'Writing', href: '/posts/', active: 'writing' },
   { label: 'Projects', href: '/projects/', active: 'projects' },
-  { label: 'Games', href: '/games/', active: 'games' },
+  { label: 'Writing', href: '/posts/', active: 'writing' },
   { label: 'About', href: '/about/', active: 'about' },
+  { label: 'Contact', href: '/#contact', active: 'contact' },
 ];
 
 const label = `{ Julian }`;
 
 const Navbar = ({ active }: NavbarProps) => (
   <header
-    className={cn(frame, 'flex h-24 items-center justify-between max-sm:h-20')}
+    className={cn(
+      frame,
+      'flex h-24 items-center justify-between max-sm:h-auto max-sm:min-h-20 max-sm:flex-wrap max-sm:gap-3 max-sm:py-4',
+    )}
   >
     <a
       className="flex items-center gap-2 text-base font-medium tracking-brand no-underline"

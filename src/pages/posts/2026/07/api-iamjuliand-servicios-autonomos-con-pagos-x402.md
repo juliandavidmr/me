@@ -1,63 +1,67 @@
 ---
-title: 'api.iamjuliand.com: servicios autónomos que se cobran solos con x402'
-description: 'Presento api.iamjuliand.com, una API de auditorías técnicas y red team de flujos de agentes que liquida cada uso de forma autónoma mediante x402 V2 en Base.'
+title: 'api.iamjuliand.com: autonomous services with x402 payments'
+description: 'Introducing api.iamjuliand.com, an API for technical audits and red-team reviews of agent workflows that settles each use autonomously with x402 V2 on Base.'
 pubDate: '2026-07-26T10:00:00.000-05:00'
 updatedDate: '2026-07-26T12:30:00.000-05:00'
 author: 'Julian David'
-tags: ['x402', 'api', 'base', 'pagos', 'agentes', 'seguridad']
+tags: ['x402', 'api', 'base', 'payments', 'agents', 'security']
 images: []
 ---
 
-# api.iamjuliand.com: servicios autónomos con pagos x402
+# <span id="apiiamjuliandcom-servicios-autónomos-con-pagos-x402"></span>api.iamjuliand.com: autonomous services with x402 payments
 
-Acabo de lanzar [api.iamjuliand.com](https://api.iamjuliand.com/): una API pública de auditorías técnicas que puede descubrirse, usarse y cobrarse sin crear cuentas, generar claves de API ni montar un checkout tradicional.
+I just launched [api.iamjuliand.com](https://api.iamjuliand.com/): a public technical-audit API that can be discovered, used, and paid for without creating accounts, generating API keys, or setting up a traditional checkout.
 
-La idea es simple: un servicio debería poder declarar qué hace, cuánto cuesta y cómo se paga. Un cliente —incluido un agente— debería poder usarlo de forma autónoma cuando lo necesita.
+The idea is simple: a service should be able to declare what it does, how much it costs, and how to pay. A client—including an agent—should be able to use it autonomously when needed.
 
-Para eso uso [x402](https://www.x402.org/), el protocolo que convierte el código HTTP `402 Payment Required` en una negociación de pago directamente dentro de una petición HTTP.
+That is what [x402](https://www.x402.org/) enables: the protocol turns the HTTP `402 Payment Required` status into a payment negotiation within an HTTP request.
 
-## El flujo de pago
+## <span id="el-flujo-de-pago"></span>The payment flow
 
-La primera petición a uno de los endpoints de pago no ejecuta el trabajo de inmediato. La API valida la entrada y responde con `402`, junto con los requisitos de pago x402 V2.
+The first request to a paid endpoint does not run the work right away. The API validates the input and responds with `402`, along with the x402 V2 payment requirements.
 
-El cliente firma el pago y repite exactamente la solicitud con el encabezado `PAYMENT-SIGNATURE`. Cuando la liquidación se confirma, recibe el resultado y el encabezado `PAYMENT-RESPONSE`.
+The client signs the payment and repeats the exact request with the `PAYMENT-SIGNATURE` header. Once settlement is confirmed, it receives the result and the `PAYMENT-RESPONSE` header.
 
-No hay formularios ni redirecciones entre la intención y el resultado. El pago forma parte del protocolo que ya usa la aplicación.
+There are no forms or redirects between intent and result. Payment is part of the protocol the application already uses.
 
-Los pagos de producción se hacen en Base. La API también tiene una especificación de prueba en Base Sepolia para integrar el flujo sin usar fondos reales.
+Production payments run on Base. The API also has a test specification on Base Sepolia, so you can integrate the flow without using real funds.
 
-## Los primeros productos
+## <span id="los-primeros-productos"></span>The first products
 
-El servicio reúne tareas pequeñas y útiles para herramientas de desarrollo y agentes. Los cuatro productos iniciales son deterministas:
+The service brings together small, useful tasks for development tools and agents. The first four products are deterministic:
 
-- **Escanear secretos** en código o configuración por **$0.005**. Devuelve hallazgos redactados, no credenciales expuestas.
-- **Auditar documentos OpenAPI** por **$0.012**: calidad, seguridad, interoperabilidad y facilidad de uso para agentes.
-- **Revisar prompts y archivos `AGENTS.md`** por **$0.008** para encontrar permisos excesivos, contradicciones y riesgos operativos.
-- **Inferir o validar JSON Schema** por **$0.006** a partir de muestras o de un esquema suministrado.
+- **Scan code or configuration for secrets** for **$0.005**. Returns redacted findings, not exposed credentials.
+- **Audit OpenAPI documents** for **$0.012**: quality, security, interoperability, and usability for agents.
+- **Review prompts and `AGENTS.md` files** for **$0.008** to find excessive permissions, contradictions, and operational risks.
+- **Infer or validate JSON Schema** for **$0.006** from samples or a supplied schema.
 
-También publiqué **`agent-workflow-red-team`**, un red team de flujos de agentes por **$0.12**. Recibe el prompt del agente, las herramientas disponibles, sus efectos laterales, la política operacional y escenarios con contenido no confiable. Primero analiza localmente las capacidades, los permisos y los límites declarados; después realiza una revisión adversarial estructurada con IA para identificar ataques, hallazgos, mitigaciones y pruebas de regresión.
+I also published **`agent-workflow-red-team`**, a red-team review of agent workflows for **$0.12**. It takes the agent prompt, available tools, their side effects, the operational policy, and scenarios with untrusted content.
 
-Este último producto no es determinista: su revisión adversarial usa IA y devuelve el modelo y el uso asociado como parte del resultado. No ejecuta las herramientas suministradas; las evalúa como contrato del flujo para encontrar brechas antes de ponerlas en producción.
+It first analyzes the declared capabilities, permissions, and boundaries locally. Then it performs a structured AI adversarial review to identify attacks, findings, mitigations, and regression tests.
 
-Cada producto define sus límites de entrada y tiempo de respuesta. La liquidación ocurre solo después de que la entrada es válida y el servicio responde correctamente; una solicitud inválida no se cobra.
+This last product is not deterministic: its adversarial review uses AI and returns the model and associated usage as part of the result.
 
-## Hecha para que humanos y agentes la encuentren
+It does not run the supplied tools; it evaluates them as the workflow's contract to find gaps before production.
 
-Además de los endpoints de producto, publiqué los contratos que hacen posible una integración sin conversación previa:
+Each product defines its input limits and response time. Settlement happens only after the input is valid and the service responds successfully; an invalid request is not charged.
 
-- [OpenAPI](https://api.iamjuliand.com/openapi.json) para herramientas y clientes HTTP.
-- [Manifiesto x402](https://api.iamjuliand.com/.well-known/x402) con la información de pago legible por máquinas.
-- [Guía para agentes](https://api.iamjuliand.com/llms.txt) con el flujo de integración.
-- [Catálogo del servicio](https://api.iamjuliand.com/) con productos, precios y límites actuales.
+## <span id="hecha-para-que-humanos-y-agentes-la-encuentren"></span>Built for humans and agents to discover
 
-Esto importa porque un agente no debería necesitar una integración hecha a medida para cada servicio. Si puede leer el contrato, enfrentar el desafío `402`, pagar y reintentar la petición, puede usar la capacidad por sí mismo.
+Alongside the product endpoints, I published the contracts that make integration possible without prior conversation:
 
-## Por qué me interesa este modelo
+- [OpenAPI](https://api.iamjuliand.com/openapi.json) for tools and HTTP clients.
+- [x402 manifest](https://api.iamjuliand.com/.well-known/x402) with machine-readable payment information.
+- [Agent guide](https://api.iamjuliand.com/llms.txt) with the integration flow.
+- [Service catalog](https://api.iamjuliand.com/) with current products, prices, and limits.
 
-Las APIs convencionales suelen comenzar con una cuenta, una llave secreta, planes, facturas y conciliación. Ese modelo tiene sentido para relaciones sostenidas, pero añade fricción a una acción puntual y verificable.
+This matters because an agent should not need a custom integration for every service. If it can read the contract, handle the `402` challenge, pay, and retry the request, it can use the capability on its own.
 
-Con x402, una herramienta puede pagar exactamente por una operación. El proveedor recibe el pago al completar un trabajo útil; el cliente no tiene que entregar una tarjeta, crear una cuenta ni comprometerse a una suscripción.
+## <span id="por-qué-me-interesa-este-modelo"></span>Why I am interested in this model
 
-Todavía es una etapa inicial, pero me entusiasma la dirección: servicios pequeños, composables y verificables que los agentes puedan contratar igual que llaman una API.
+Conventional APIs often start with an account, a secret key, plans, invoices, and reconciliation. That model makes sense for ongoing relationships, but adds friction to a one-off, verifiable action.
 
-Si quieres probarlo o integrar un cliente, empieza por el [OpenAPI público](https://api.iamjuliand.com/openapi.json) o por la [guía de integración](https://api.iamjuliand.com/llms.txt).
+With x402, a tool can pay for exactly one operation. The provider receives payment after completing useful work; the client does not have to provide a card, create an account, or commit to a subscription.
+
+This is still an early stage, but I am excited about the direction: small, composable, verifiable services that agents can hire just as they call an API.
+
+If you want to try it or integrate a client, start with the [public OpenAPI spec](https://api.iamjuliand.com/openapi.json) or the [integration guide](https://api.iamjuliand.com/llms.txt).
