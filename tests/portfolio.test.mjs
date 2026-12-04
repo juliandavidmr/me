@@ -25,6 +25,7 @@ test('home and project index keep the same visual project order', async () => {
         (match) => match[1],
       );
       assert.deepEqual(names, [
+        'Brebify',
         'Loomca',
         'EstampaPaya',
         'News Verifier',
@@ -79,6 +80,7 @@ test('featured image captions link to their project websites on both pages', asy
         ...html.matchAll(/<figcaption[^>]*>\s*<a[^>]*href="([^"]+)"/g),
       ].map((match) => match[1]);
       assert.deepEqual(links, [
+        'https://brebify.com/',
         'https://loomca.com/',
         'https://www.estampapaya.com/',
       ]);

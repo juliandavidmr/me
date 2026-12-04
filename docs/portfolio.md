@@ -1,9 +1,9 @@
 # Portfolio homepage
 
 The homepage targets AI Product Engineer roles. Projects are independent work,
-not employment history. Loomca leads, followed by EstampaPaya. Smaller projects,
-including the weekend Open Game Arena, remain in the secondary visual gallery.
-Home and `/projects/` share the catalog in `src/utils/Projects.ts`.
+not employment history. Brebify leads, followed by Loomca and EstampaPaya.
+Smaller projects, including the weekend Open Game Arena, remain in the secondary
+visual gallery. Home and `/projects/` share the catalog in `src/utils/Projects.ts`.
 
 ## Checks
 
@@ -16,13 +16,15 @@ image loading, keyboard focus, and horizontal overflow.
 ## Image provenance
 
 The JPEGs in `public/assets/projects/` are browser screenshots captured during
-this change. Loomca is its public landing page, not a logged-in assistant or
-proof of response quality. Its page contains an explicitly illustrative chat.
-EstampaPaya is its public 3D configurator with no customer upload. Audio Split
-and Vocabulary Maze are local application views. No private sessions or data
-are used. News Verifier and Open Game Arena reuse existing project covers,
-not application screenshots. The original EstampaPaya background remains used
-by its article. Unreferenced, replaced homepage illustrations were removed.
+this change. Brebify is its public charge builder with an illustrative 3D
+counter card and empty form—no real llave or payment data. Loomca is its public
+landing page, not a logged-in assistant or proof of response quality. Its page
+contains an explicitly illustrative chat. EstampaPaya is its public 3D
+configurator with no customer upload. Audio Split and Vocabulary Maze are local
+application views. No private sessions or data are used. News Verifier and Open
+Game Arena reuse existing project covers, not application screenshots. The
+original EstampaPaya background remains used by its article. Unreferenced,
+replaced homepage illustrations were removed.
 
 ## Local compatibility
 

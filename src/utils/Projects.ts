@@ -1,5 +1,16 @@
 export const featuredProjects = [
   {
+    name: 'Brebify',
+    category: 'Payments · Bre-B QR',
+    description:
+      'From a Bre-B alias to a printable counter card. Build a charge in the URL, show the QR, and let the payer scan from their bank app.',
+    image: '/assets/projects/brebify.jpg',
+    alt: 'Brebify public website with a 3D Bre-B payment counter card and charge form',
+    caption: 'Public website · captured from brebify.com',
+    href: 'https://brebify.com/',
+    demo: 'https://brebify.com/',
+  },
+  {
     name: 'Loomca',
     category: 'AI · Business assistants',
     description:
