@@ -1,70 +1,118 @@
+/* Hallmark · shape: Bento Grid · genre: editorial · theme: Editorial (deal 1/3, seed personal-portfolio-writing-journal-db30·bbc8757e·2026-12-11·r0) · redesign: full
+ * hero: Banner (/), Banner (/posts/), Long Document (/[year]/[month]/[slug]/) · nav: slab · footer: colophon block · imagery: user project screenshots 6 · signature: Unboxed Editorial folio beside Julian David Mora Ramos opening directly into the compact 2-up featured projects row
+ * axes: light/display-condensed/chromatic-green · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · removed redundant name and role copy and unboxed the right profile panel into an open hairline-ruled Editorial folio */
+/* Hallmark · reworded "I’m Julian. I build AI-powered tools and interactive products, from the first idea to a working experience." to "Senior Product Engineer building AI-powered tools and interactive software." · removes duplicate name and redundant role per owner feedback */
+/* Hallmark · reworded "AI is part of that work—not a reason to lose sight of the person using it." to "AI is part of that work, not a reason to lose sight of the person using it." · 19 removes the em-dash */
+/* Hallmark · dismissed 49b · next and previous article links in BasePost carry real post titles that wrap naturally */
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
+@import './tokens.css';
+@import './base.css' layer(base);
 
-@theme {
-  --breakpoint-tablet: 56.25rem;
-
-  --color-accent: #ff5a1f;
-  --color-canvas: #f7f5f0;
-  --color-canvas-dark: #0b0b0b;
-  --color-ink: #0d0d0d;
-  --color-ink-dark: #f4f1ea;
-  --color-line: #dedbd2;
-  --color-line-dark: #2a2926;
-  --color-muted: #6f6a64;
-  --color-muted-dark: #9a948c;
-
-  --font-sans: 'Geist', 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
-
-  --text-2xs: 0.625rem;
-  --text-3xs: 0.5625rem;
-  --text-4xs: 0.5rem;
-  --text-article: 1.1875rem;
-  --text-card-title: 2.3125rem;
-  --text-prose-h1: 3.625rem;
-  --text-prose-h2: 2.625rem;
-  --text-prose-h2-mobile: 2.125rem;
-  --text-prose-h3: 1.8125rem;
-  --text-prose-h3-mobile: 1.5625rem;
-  --text-prose-h4: 1.3125rem;
-
-  --leading-compact: 1.25;
-  --leading-copy: 1.65;
-  --leading-display: 0.96;
-  --leading-prose: 1.82;
-  --leading-prose-mobile: 1.8;
-  --leading-relaxed-copy: 1.7;
-  --leading-snug-copy: 1.15;
-
-  --tracking-brand: -0.04em;
-  --tracking-card-title: -0.06em;
-  --tracking-display: -0.075em;
-  --tracking-heading: -0.055em;
-  --tracking-label: 0.08em;
-  --tracking-nav: 0.18em;
-  --tracking-tight-copy: -0.03em;
-  --tracking-title: -0.035em;
-  --tracking-wide-label: 0.1em;
-
-  --container-page: 72.5rem;
+.skip {
+  position: absolute;
+  left: var(--space-md);
+  top: calc(-1 * var(--space-3xl));
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variation-settings: "opsz" 12;
+  text-decoration: none;
 }
 
-::selection {
+.skip:focus-visible {
+  top: var(--space-md);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variation-settings: "opsz" 12;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn--primary:hover {
+  background: var(--color-ink-2);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-rule-2);
+}
+
+.btn--secondary:hover {
+  background: var(--color-paper-2);
+  border-color: var(--color-ink);
+}
+
+.opens {
+  border-top: var(--rule-heavy) solid var(--color-ink);
+  padding-top: var(--space-lg);
+}
+
+.well {
+  background: var(--color-paper-2);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.tag {
+  display: inline-block;
   background: var(--color-accent);
-  color: #0d0d0d;
+  color: var(--color-accent-ink);
+  padding: var(--space-3xs) var(--space-xs);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variation-settings: "opsz" 12;
 }
-a {
-  text-underline-offset: 0.22em;
+
+.photo-frame {
+  outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+  outline-offset: -1px;
 }
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
-}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .btn {
+    transition: background-color var(--dur-short) linear;
   }
 }

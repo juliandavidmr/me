@@ -15,6 +15,7 @@ export interface Props {
     keywords?: string;
     lang?: string;
     type?: 'article' | 'profile' | 'website';
+    noindex?: boolean;
   };
 }
 
@@ -27,6 +28,7 @@ const {
     keywords,
     lang = 'en',
     type = 'website',
+    noindex = false,
   },
 } = Astro.props as Props;
 const canonicalUrl = canonical ?? Astro.url.href;
@@ -35,7 +37,7 @@ const socialImageUrl = image
   : undefined;
 ---
 
-<html lang={lang} class="scroll-smooth bg-canvas dark:bg-canvas-dark">
+<html lang={lang} class="scroll-smooth overflow-x-clip bg-paper">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,7 +45,12 @@ const socialImageUrl = image
     <meta name="description" content={description} />
     <meta name="author" content={AppConfig.author} />
     {keywords && <meta name="keywords" content={keywords} />}
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large'}
+    />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content={type} />
     <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
@@ -61,30 +68,17 @@ const socialImageUrl = image
     {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
 
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/icon-light.svg"
-      media="(prefers-color-scheme: light)"
-    />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/icon-dark.svg"
-      media="(prefers-color-scheme: dark)"
-    />
     <link rel="icon" type="image/svg+xml" href="/icon-light.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap"
       rel="stylesheet"
     />
     <ClientRouter />
   </head>
-  <body
-    class="m-0 bg-canvas font-sans text-sm leading-[1.55] text-ink antialiased dark:bg-canvas-dark dark:text-ink-dark"
-  >
+  <body class="m-0 overflow-x-clip bg-paper font-body text-ink-2 antialiased">
+    <a class="skip" href="#main-content">Skip to content</a>
     <slot />
   </body>
 </html>

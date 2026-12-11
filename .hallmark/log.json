@@ -1,0 +1,134 @@
+[
+  {
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "site",
+    "shape": "Banner + Compact Index",
+    "theme": "Editorial",
+    "axes": "light/display-condensed/chromatic-green",
+    "hero": "Banner",
+    "nav": "slab",
+    "footer": "colophon block",
+    "imagery": "user project screenshots 6",
+    "photos": [],
+    "entry": "src/pages/index.astro",
+    "fingerprint": [
+      "Banner",
+      "Compact Index",
+      "slab",
+      "colophon block",
+      "light",
+      "display-condensed"
+    ],
+    "sections": [
+      "Banner Hero (Julian David Mora Ramos + All-Visible Spec Sheet)",
+      "Selected Projects (2-up featured row + 2x2 hairline index)",
+      "Profile Statement",
+      "Behind the projects (rows)",
+      "Colophon Footer"
+    ],
+    "signature": "All-visible Editorial identity and recruiter spec sheet opening directly into the compact 2-up featured projects row",
+    "waived": [],
+    "prompt": "All-visible non-repetitive hero without tabs showcasing Julian David Mora Ramos, 10 years experience, Colombia 100% remote, LinkedIn CV",
+    "date": "2026-12-11"
+  },
+  {
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "site",
+    "shape": "Stage + Compact Index",
+    "theme": "Editorial",
+    "axes": "light/display-condensed/chromatic-green",
+    "hero": "Stage",
+    "nav": "slab",
+    "footer": "colophon block",
+    "imagery": "user project screenshots 6",
+    "photos": [],
+    "entry": "src/pages/index.astro",
+    "fingerprint": [
+      "Stage",
+      "Compact Index",
+      "slab",
+      "colophon block",
+      "light",
+      "display-condensed"
+    ],
+    "sections": [
+      "Stage Hero (Julian David Mora Ramos + Interactive Dossier)",
+      "Selected Projects (2-up featured row + 2x2 hairline index)",
+      "Profile Statement",
+      "Behind the projects (rows)",
+      "Colophon Footer"
+    ],
+    "signature": "Interactive Editorial portfolio dossier switcher in the hero with choreographed entrance and live preview of Brebify and EstampaPaya",
+    "waived": [],
+    "prompt": "Interactive personal-focus hero redesign with Julian David Mora Ramos profile, 10 years experience, 100% remote Colombia, and live product switcher",
+    "date": "2026-12-11"
+  },
+  {
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "site",
+    "shape": "Compact Grid + Index",
+    "theme": "Editorial",
+    "axes": "light/display-condensed/chromatic-green",
+    "hero": "Banner",
+    "nav": "slab",
+    "footer": "colophon block",
+    "imagery": "user project screenshots 7 + LoomcaPreview",
+    "photos": [],
+    "entry": "src/pages/index.astro",
+    "fingerprint": [
+      "Banner",
+      "Compact Grid + Index",
+      "slab",
+      "colophon block",
+      "light",
+      "display-condensed"
+    ],
+    "sections": [
+      "Banner Hero",
+      "Selected Projects (3-up featured row + 2x2 hairline index)",
+      "Profile Statement",
+      "Behind the projects (rows)",
+      "Colophon Footer"
+    ],
+    "signature": "Banner hero opening into a compact 3-up featured project row with LoomcaPreview and a 2x2 hairline project index on uncoated stock",
+    "waived": [],
+    "prompt": "Compact projects section redesign integrating Brebify from origin/main",
+    "date": "2026-12-11"
+  },
+  {
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "site",
+    "shape": "Bento Grid",
+    "theme": "Editorial",
+    "axes": "light/display-condensed/chromatic-green",
+    "hero": "Banner",
+    "nav": "slab",
+    "footer": "colophon block",
+    "imagery": "user project screenshots 6 + LoomcaPreview",
+    "photos": [],
+    "entry": "src/pages/index.astro",
+    "fingerprint": [
+      "Banner",
+      "Bento Grid",
+      "slab",
+      "colophon block",
+      "light",
+      "display-condensed"
+    ],
+    "sections": [
+      "Banner Hero",
+      "Selected Projects (2 splits + 4-tile Bento Grid)",
+      "Profile Statement",
+      "Behind the projects (rows)",
+      "Colophon Footer"
+    ],
+    "signature": "Banner hero opening directly into LoomcaPreview and asymmetric Bento showcase of 6 shipped projects on uncoated stock with 4px ink rules",
+    "waived": [],
+    "prompt": "Personal portfolio and writing journal for an AI product engineer focused on independent software projects for recruiters and readers",
+    "date": "2026-12-11"
+  }
+]

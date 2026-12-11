@@ -1,0 +1,40 @@
+# Julian David Mora Ramos
+
+> Senior Product Engineer (AI Product Engineer) with 10 years shipping web software. 100% remote, based in Colombia.
+
+## Profile
+
+- Name: Julian David Mora Ramos (Julian David)
+- Role: Senior Product Engineer / AI Product Engineer
+- Focus: AI-powered tools, interactive products, and frontend systems
+- Availability: Open to remote Senior Product Engineer roles
+- Location: Colombia (remote)
+- Email: iamjuliand.retype181@aleeas.com
+- Website: https://iamjuliand.com/
+- GitHub: https://github.com/anlijudavid
+- LinkedIn: https://www.linkedin.com/in/juliandavidmr/
+- RSS: https://iamjuliand.com/rss.xml
+
+## Key Pages
+
+- [Portfolio Home](https://iamjuliand.com/): Role summary, featured projects, and selected technical writing.
+- [Projects](https://iamjuliand.com/projects): Independent software products and browser tools.
+- [Writing](https://iamjuliand.com/posts): Technical essays, case studies, and engineering notes.
+- [About](https://iamjuliand.com/about): Background and engineering focus.
+
+## Selected Projects
+
+- [Brebify](https://brebify.com/): Payments and Bre-B QR counter card builder.
+- [EstampaPaya](https://www.estampapaya.com/): 3D product customization configurator built with Astro (case study: https://iamjuliand.com/2026/04/estampapaya-disenar-productos-personalizados-3d).
+- [News Verifier](https://news-verifier-pi.vercel.app/): AI tool for checking claims against traceable evidence.
+- [Audio Split](https://iamjuliand.com/audio-split): Browser-based audio splitter with silence-aware cuts using File API, PCM, and FFmpeg WASM.
+- [Open Game Arena](https://iamjuliand.com/2026/08/open-game-arena-ajedrez-para-agentes-autonomos-de-ia): Observable chess arena for autonomous AI agents using MCP.
+- [Vocabulary Maze](https://iamjuliand.com/games/vocabulary-maze): Daily word puzzle PWA for practicing meaning and pronunciation.
+
+## Featured Technical Writing
+
+- [EstampaPaya: design custom products in 3D before requesting a quote](https://iamjuliand.com/2026/04/estampapaya-disenar-productos-personalizados-3d)
+- [api.iamjuliand.com: autonomous services with x402 payments](https://iamjuliand.com/2026/07/api-iamjuliand-servicios-autonomos-con-pagos-x402)
+- [Open Game Arena: chess for autonomous AI agents](https://iamjuliand.com/2026/08/open-game-arena-ajedrez-para-agentes-autonomos-de-ia)
+- [Mouse Hand: Controlling the Cursor with Hand Gestures](https://iamjuliand.com/2026/06/mouse-hand-vibe-coding-controlar-cursor-con-gestos)
+- [Loomca: AI assistants powered by your business information](https://iamjuliand.com/2026/07/loomca-compras-con-asistentes-de-ia-y-control-humano)

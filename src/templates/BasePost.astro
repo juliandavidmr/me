@@ -5,7 +5,8 @@ import type {
 } from 'astro-boilerplate-components';
 
 import Comments from '@/partials/Comments.astro';
-import { Navbar } from '@/partials/Navbar';
+import { Footer } from '@/partials/Footer';
+import { frame, Navbar } from '@/partials/Navbar';
 import Base from '@/templates/Base.astro';
 import { AppConfig } from '@/utils/AppConfig';
 import { cn } from '@/utils/cn';
@@ -57,129 +58,79 @@ const formatDate = (date: string | Date) =>
 const publicPostUrl = (post?: MarkdownInstance<IFrontmatter>) =>
   post?.url?.replace(/^\/posts/, '') || '/posts/';
 const heroWidths = {
-  normal: 'w-[min(40rem,calc(100%-3rem))] max-sm:w-[calc(100%-2.25rem)]',
-  wide: 'w-[min(57.5rem,calc(100%-3rem))] max-sm:w-[calc(100%-2.25rem)]',
-  full: 'w-[min(72.5rem,calc(100%-3rem))] max-sm:w-[calc(100%-2.25rem)]',
-  bleed: 'w-[calc(100%-3rem)] max-sm:w-full',
-  screen: 'w-full [&_img]:h-[calc(100vh-5.5rem)] [&_img]:max-h-none',
+  normal: 'max-w-[44rem]',
+  wide: 'max-w-[60rem]',
+  full: 'max-w-full',
+  bleed: 'max-w-full',
+  screen: 'max-w-full',
 };
-const prose = cn(
-  'prose prose-neutral dark:prose-invert mx-auto w-[min(40rem,calc(100%-3rem))] max-w-none text-article leading-prose tracking-[-.012em] max-sm:w-[calc(100%-2.25rem)] max-sm:text-base max-sm:leading-prose-mobile',
-  '[&_p]:mb-[1.6em] [&_p]:mt-0 [&_p]:!font-sans [&_p]:!text-inherit [&_p]:!text-[inherit] [&_p]:!leading-[inherit]',
-  '[&_div]:!font-sans [&_div]:!text-inherit [&_span]:!font-sans [&_span]:!text-inherit [&_a]:!font-sans [&_a]:!text-inherit [&_a]:underline [&_a]:decoration-accent/60 [&_a]:underline-offset-[.18em] hover:[&_a]:!text-accent',
-  '[&_h1]:mt-[2.2em] [&_h1]:mb-[.65em] [&_h1]:scroll-mt-17.5 [&_h1]:font-sans [&_h1]:text-prose-h1 [&_h1]:font-medium [&_h1]:leading-none [&_h1]:tracking-heading max-sm:[&_h1]:text-prose-h2',
-  '[&_h2]:mt-[3.3em] [&_h2]:mb-[.8em] [&_h2]:border-t [&_h2]:border-line [&_h2]:pt-6.25 [&_h2]:font-sans [&_h2]:text-prose-h2 [&_h2]:font-medium [&_h2]:leading-[1.06] [&_h2]:tracking-heading dark:[&_h2]:border-line-dark max-sm:[&_h2]:text-prose-h2-mobile',
-  '[&_h3]:mt-[2.8em] [&_h3]:mb-[.7em] [&_h3]:font-sans [&_h3]:text-prose-h3 [&_h3]:font-medium [&_h3]:leading-[1.12] [&_h3]:tracking-heading max-sm:[&_h3]:text-prose-h3-mobile',
-  '[&_h4]:mt-[2.5em] [&_h4]:mb-[.7em] [&_h4]:font-sans [&_h4]:text-prose-h4 [&_h4]:font-medium [&_h4]:tracking-tight-copy',
-  '[&_strong]:!font-sans [&_strong]:font-semibold [&_b]:!font-sans [&_b]:font-semibold [&_li]:!font-sans [&_li]:!text-inherit [&_li]:my-[.55em] [&_li]:pl-[.45em] marker:[&_li]:text-accent',
-  '[&_ul]:my-[1.8em] [&_ul]:mb-[2.2em] [&_ul]:pl-[1.25em] [&_ol]:my-[1.8em] [&_ol]:mb-[2.2em] [&_ol]:pl-[1.25em]',
-  '[&_hr]:mx-auto [&_hr]:my-21.25 [&_hr]:h-px [&_hr]:w-9.5 [&_hr]:border-0 [&_hr]:bg-accent',
-  '[&_blockquote]:relative [&_blockquote]:left-1/2 [&_blockquote]:my-[2.5em] [&_blockquote]:mb-[2.7em] [&_blockquote]:w-[min(48.75rem,calc(100vw-3rem))] [&_blockquote]:-translate-x-1/2 [&_blockquote]:border-l [&_blockquote]:border-accent [&_blockquote]:py-3 [&_blockquote]:pl-8.5 [&_blockquote]:font-sans [&_blockquote]:text-[clamp(1.75rem,3.3vw,2.75rem)] [&_blockquote]:font-medium [&_blockquote]:not-italic [&_blockquote]:leading-[1.2] [&_blockquote]:tracking-heading max-sm:[&_blockquote]:w-[calc(100vw-2.25rem)] max-sm:[&_blockquote]:pl-5 max-sm:[&_blockquote]:text-[1.6875rem]',
-  '[&_img]:h-auto [&_img]:max-w-full [&_video]:h-auto [&_video]:max-w-full [&_svg]:h-auto [&_svg]:max-w-full [&_.separator]:my-13.75 [&_.separator]:text-center [&_.separator_a]:!m-0 [&_.separator_a]:block [&_.separator_img]:!h-auto [&_.separator_img]:!w-auto [&_.separator_img]:max-w-full',
-  '[&_pre]:relative [&_pre]:left-1/2 [&_pre]:my-9.5 [&_pre]:w-[min(57.5rem,calc(100vw-3rem))] [&_pre]:max-w-none [&_pre]:-translate-x-1/2 [&_pre]:overflow-x-auto [&_pre]:border [&_pre]:border-line [&_pre]:bg-white/70 [&_pre]:px-6 [&_pre]:py-5.5 [&_pre]:text-md [&_pre]:leading-copy [&_pre]:shadow-none dark:[&_pre]:border-line-dark dark:[&_pre]:bg-neutral-950/70 max-sm:[&_pre]:w-[calc(100vw-1.125rem)]',
-  '[&_pre_*]:!bg-transparent [&_pre_*]:!font-mono [&_pre_*]:!text-[inherit] [&_pre_*]:!leading-[inherit] [&_:not(pre)>code]:border [&_:not(pre)>code]:border-line [&_:not(pre)>code]:bg-white/60 [&_:not(pre)>code]:px-[.35em] [&_:not(pre)>code]:py-[.16em] [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[.78em] dark:[&_:not(pre)>code]:border-line-dark dark:[&_:not(pre)>code]:bg-neutral-950/60',
-  '[&_table]:relative [&_table]:left-1/2 [&_table]:my-11.25 [&_table]:w-[min(57.5rem,calc(100vw-3rem))] [&_table]:max-w-none [&_table]:-translate-x-1/2 [&_table]:border-collapse [&_table]:border [&_table]:border-line [&_table]:text-md [&_table]:shadow-none dark:[&_table]:border-line-dark max-sm:[&_table]:w-[calc(100vw-1.125rem)] [&_th]:border [&_th]:border-line [&_th]:bg-white/60 [&_th]:p-3 [&_th]:text-left [&_th]:font-semibold dark:[&_th]:border-line-dark dark:[&_th]:bg-neutral-950/60 [&_td]:border [&_td]:border-line [&_td]:p-3 dark:[&_td]:border-line-dark',
-  '[&_sup]:text-[.65em] [&_sup]:text-accent [&_.footnotes]:mt-20 [&_.footnotes]:border-t [&_.footnotes]:border-line [&_.footnotes]:pt-7 [&_.footnotes]:text-xs [&_.footnotes]:leading-copy [&_.footnotes]:text-muted dark:[&_.footnotes]:border-line-dark dark:[&_.footnotes]:text-muted-dark',
-);
+const tagsText = content.tags?.join(', ') || 'Journal';
 ---
 
-<Base head={{ title, description: content.description }}>
+<Base head={{ title, description: content.description, type: 'article' }}>
   <Navbar active="writing" />
 
-  <main class="overflow-clip py-20 pb-32 max-sm:pt-12">
-    <header
-      class="mx-auto mb-24 w-[min(57.5rem,calc(100%-3rem))] max-sm:mb-16 max-sm:w-[calc(100%-2.25rem)]"
-    >
-      <a
-        class="mb-12 inline-block text-3xs font-semibold uppercase tracking-nav text-muted no-underline dark:text-muted-dark max-sm:mb-8"
-        href="/posts/"
-      >
-        Writing <b class="text-accent">/</b> Journal entry
-      </a>
-      <h1
-        class="m-0 max-w-4xl text-8xl font-medium tracking-display text-balance"
-        transition:name="article-title"
-      >
+  <main id="main-content" class={cn(frame, 'post-main')}>
+    <header class="post-header">
+      <a class="post-back" href="/posts/">All writing</a>
+      <h1 class="post-title" transition:name="article-title">
         {articleTitle}
-        <i class="not-italic text-accent">.</i>
       </h1>
-      <div
-        class="mt-12 flex flex-wrap gap-x-8.5 gap-y-3.5 border-t border-line pt-4.5 text-3xs uppercase tracking-wide-label text-muted [font-variant-numeric:tabular-nums] dark:border-line-dark dark:text-muted-dark max-sm:mt-7.5 max-sm:grid max-sm:gap-2"
-      >
-        <span> Updated {formatDate(updated)}</span>
-        <span>{author}</span>
-        <span> {content.tags?.join(' · ') || 'Journal'}</span>
-      </div>
+      <dl class="post-meta">
+        <div>
+          <dt>Updated</dt>
+          <dd class="num">{formatDate(updated)}</dd>
+        </div>
+        <div>
+          <dt>Author</dt>
+          <dd>{author}</dd>
+        </div>
+        <div>
+          <dt>Topics</dt>
+          <dd>{tagsText}</dd>
+        </div>
+      </dl>
     </header>
 
     {
       heroImage && (
         <figure
-          class={cn(
-            'mx-auto mb-28 max-sm:mb-16',
-            heroWidths[content.heroLayout || 'wide'],
-          )}
+          class={cn('post-hero', heroWidths[content.heroLayout || 'wide'])}
           transition:name="article-hero-image"
         >
           <img
-            class="block max-h-[78vh] w-full object-cover"
+            class="photo-frame"
             src={heroImage}
             alt={content.imgAlt || ''}
+            fetchpriority="high"
           />
-          {content.imgAlt && (
-            <figcaption class="mt-2.5 text-3xs -tracking-brand text-muted dark:text-muted-dark">
-              {content.imgAlt}
-            </figcaption>
-          )}
+          {content.imgAlt && <figcaption>{content.imgAlt}</figcaption>}
         </figure>
       )
     }
 
-    <article id="article-prose" class={prose} transition:animate="fade">
+    <article
+      id="article-prose"
+      class="prose-editorial"
+      transition:animate="fade"
+    >
       <slot />
     </article>
 
     <Comments />
 
-    <footer
-      class="mx-auto mt-28 w-[min(57.5rem,calc(100%-3rem))] max-sm:mt-20 max-sm:w-[calc(100%-2.25rem)]"
-    >
-      <div class="relative h-px bg-line dark:bg-line-dark">
-        <i class="absolute -top-0.5 left-0 size-1.5 bg-accent"></i>
+    <footer class="post-footer opens">
+      <div class="post-colophon">
+        <p>Written by <strong>{author}</strong></p>
+        <p>Last updated <time class="num">{formatDate(updated)}</time></p>
+        <p>Topics: <span>{tagsText}</span></p>
       </div>
-      <div
-        class="grid grid-cols-3 gap-8 py-7.5 pb-16.25 text-md leading-relaxed-copy text-muted dark:text-muted-dark max-sm:block max-sm:pb-9.5 [&_p]:m-0 max-sm:[&_p]:my-2 [&_strong]:font-medium [&_strong]:text-ink dark:[&_strong]:text-ink-dark [&_span]:font-medium [&_span]:text-ink dark:[&_span]:text-ink-dark"
-      >
-        <p>
-          Written by <strong>{author}</strong>
-        </p>
-        <p>
-          Last updated <time
-            class="font-medium text-ink [font-variant-numeric:tabular-nums] dark:text-ink-dark"
-          >
-            {formatDate(updated)}
-          </time>
-        </p>
-        <p>Tags: <span>{content.tags?.join(' · ') || 'Journal'}</span></p>
-      </div>
-      <nav
-        class="grid grid-cols-2 border-y border-line dark:border-line-dark max-sm:block"
-        aria-label="Article navigation"
-      >
+      <nav class="post-nav" aria-label="Article navigation">
         {
           olderPost ? (
-            <a
-              class="group flex min-h-32 flex-col justify-between py-7 no-underline max-sm:min-h-28"
-              href={publicPostUrl(olderPost)}
-            >
-              <>
-                <span class="text-4xs uppercase tracking-[.14em] text-muted dark:text-muted-dark">
-                  Previous article ←
-                </span>
-                <strong class="text-base font-medium leading-compact tracking-title transition-transform group-hover:translate-x-1">
-                  {olderPost.frontmatter.title.trim()}
-                </strong>
-              </>
+            <a class="post-nav-link" href={publicPostUrl(olderPost)}>
+              <span class="post-nav-label">Previous article</span>
+              <strong>{olderPost.frontmatter.title.trim()}</strong>
             </a>
           ) : (
             <span />
@@ -188,17 +139,11 @@ const prose = cn(
         {
           newerPost ? (
             <a
-              class="group flex min-h-32 flex-col justify-between border-l border-line py-7 pl-8.75 text-right no-underline dark:border-line-dark max-sm:min-h-28 max-sm:border-l-0 max-sm:border-t max-sm:pl-0 max-sm:text-left"
+              class="post-nav-link post-nav-next"
               href={publicPostUrl(newerPost)}
             >
-              <>
-                <span class="text-4xs uppercase tracking-[.14em] text-muted dark:text-muted-dark">
-                  Next article →
-                </span>
-                <strong class="text-base font-medium leading-compact tracking-title transition-transform group-hover:-translate-x-1 max-sm:group-hover:translate-x-1">
-                  {newerPost.frontmatter.title.trim()}
-                </strong>
-              </>
+              <span class="post-nav-label">Next article</span>
+              <strong>{newerPost.frontmatter.title.trim()}</strong>
             </a>
           ) : (
             <span />
@@ -208,26 +153,267 @@ const prose = cn(
     </footer>
   </main>
 
-  <script>
-    const updateReadingProgress = () => {
-      const progress = document.querySelector<HTMLElement>(
-        '[data-reading-progress]',
-      );
-      const article = document.querySelector<HTMLElement>('#article-prose');
-      if (!progress || !article) return;
-      const value = Math.max(
-        0,
-        Math.min(
-          1,
-          (window.scrollY - article.offsetTop) /
-            (article.offsetHeight - window.innerHeight),
-        ),
-      );
-      progress.style.transform = `scaleY(${value})`;
-    };
-    document.addEventListener('astro:page-load', updateReadingProgress);
-    document.addEventListener('scroll', updateReadingProgress, {
-      passive: true,
-    });
-  </script>
+  <Footer />
 </Base>
+
+<style>
+  .post-main {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
+  .post-header {
+    max-width: 60rem;
+    margin-inline: auto;
+    margin-bottom: var(--space-2xl);
+  }
+  .post-back {
+    display: inline-block;
+    margin-bottom: var(--space-lg);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-variation-settings: "opsz" 12;
+    color: var(--color-muted);
+  }
+  .post-title {
+    max-width: 22ch;
+    font-size: var(--text-display);
+    line-height: 0.96;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-2xl);
+    margin: var(--space-xl) 0 0;
+    padding-top: var(--space-md);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+  .post-meta > div {
+    display: flex;
+    gap: var(--space-xs);
+    align-items: baseline;
+  }
+  .post-meta dt {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-variation-settings: "opsz" 12;
+    color: var(--color-muted);
+  }
+  .post-meta dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-variation-settings: "opsz" 12;
+    color: var(--color-ink);
+  }
+  .post-hero {
+    width: 100%;
+    margin: 0 auto var(--space-2xl);
+  }
+  .post-hero img {
+    width: 100%;
+    max-height: 75dvh;
+    object-fit: cover;
+  }
+  .post-hero figcaption {
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .prose-editorial {
+    max-width: 65ch;
+    margin-inline: auto;
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .prose-editorial :global(p) {
+    margin: 0 0 var(--space-lg);
+    max-width: 65ch;
+  }
+  .prose-editorial :global(h1),
+  .prose-editorial :global(h2),
+  .prose-editorial :global(h3),
+  .prose-editorial :global(h4) {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-variation-settings: "wdth" 75, "opsz" 96;
+    color: var(--color-ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .prose-editorial :global(h1) {
+    margin: var(--space-2xl) 0 var(--space-md);
+    font-size: var(--text-display-s);
+  }
+  .prose-editorial :global(h2) {
+    margin: var(--space-2xl) 0 var(--space-md);
+    padding-top: var(--space-lg);
+    border-top: var(--rule-hair) solid var(--color-rule);
+    font-size: var(--text-section);
+  }
+  .prose-editorial :global(h3) {
+    margin: var(--space-xl) 0 var(--space-sm);
+    font-size: var(--text-2xl);
+  }
+  .prose-editorial :global(h4) {
+    margin: var(--space-lg) 0 var(--space-xs);
+    font-size: var(--text-title);
+  }
+  .prose-editorial :global(a) {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-rule-2);
+  }
+  .prose-editorial :global(a:hover) {
+    text-decoration-color: var(--color-accent);
+  }
+  .prose-editorial :global(ul),
+  .prose-editorial :global(ol) {
+    margin: 0 0 var(--space-lg);
+    padding-left: var(--space-lg);
+  }
+  .prose-editorial :global(li) {
+    margin-bottom: var(--space-xs);
+  }
+  .prose-editorial :global(blockquote) {
+    width: 100%;
+    margin: var(--space-xl) 0;
+    padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
+    border-left: var(--rule-heavy) solid var(--color-ink);
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+  .prose-editorial :global(pre) {
+    width: 100%;
+    margin: var(--space-xl) 0;
+    padding: var(--space-lg);
+    overflow-x: auto;
+    border: var(--rule-hair) solid var(--color-rule);
+    background: var(--color-paper-2);
+    font-family: var(--font-outlier);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+  .prose-editorial :global(:not(pre) > code) {
+    padding: var(--space-3xs) var(--space-2xs);
+    border: var(--rule-hair) solid var(--color-rule);
+    background: var(--color-paper-2);
+    font-family: var(--font-outlier);
+    font-size: 0.85em;
+  }
+  .prose-editorial :global(table) {
+    width: 100%;
+    margin: var(--space-xl) 0;
+    border-collapse: collapse;
+    font-size: var(--text-md);
+  }
+  .prose-editorial :global(th),
+  .prose-editorial :global(td) {
+    padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    text-align: left;
+  }
+  .prose-editorial :global(th) {
+    border-bottom-color: var(--color-rule-2);
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .prose-editorial :global(hr) {
+    width: var(--space-xl);
+    height: var(--rule-hair);
+    margin: var(--space-2xl) auto;
+    border: 0;
+    background: var(--color-ink);
+  }
+  .prose-editorial :global(img),
+  .prose-editorial :global(video) {
+    max-width: 100%;
+    height: auto;
+    margin: var(--space-xl) 0;
+  }
+  .post-footer {
+    max-width: 60rem;
+    margin: var(--space-3xl) auto 0;
+  }
+  .post-colophon {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-columns);
+    padding-bottom: var(--space-xl);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-variation-settings: "opsz" 12;
+    color: var(--color-muted);
+  }
+  .post-colophon strong,
+  .post-colophon time,
+  .post-colophon span {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .post-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-columns);
+    border-top: var(--rule-hair) solid var(--color-rule);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .post-nav-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-lg) 0;
+    text-decoration: none;
+  }
+  .post-nav-next {
+    border-left: var(--rule-hair) solid var(--color-rule);
+    padding-left: var(--space-lg);
+    text-align: right;
+  }
+  .post-nav-label {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-variation-settings: "opsz" 12;
+    color: var(--color-muted);
+  }
+  .post-nav-link strong {
+    font-family: var(--font-display);
+    font-size: var(--text-title);
+    font-weight: var(--display-weight);
+    font-variation-settings: "wdth" 75, "opsz" 96;
+    line-height: 1.15;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  .post-nav-link:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+  }
+  @media (max-width: 48rem) {
+    .post-colophon,
+    .post-nav {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .post-nav-next {
+      border-left: 0;
+      border-top: var(--rule-hair) solid var(--color-rule);
+      padding-left: 0;
+      text-align: left;
+    }
+  }
+</style>

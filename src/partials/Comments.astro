@@ -1,15 +1,10 @@
 <section
-  class="mx-auto mt-28 w-[min(57.5rem,calc(100%-3rem))] max-sm:mt-20 max-sm:w-[calc(100%-2.25rem)]"
+  class="mx-auto mt-[var(--space-3xl)] max-w-[60rem] border-t border-rule pt-[var(--space-lg)]"
   aria-labelledby="comments-title"
 >
-  <div class="mb-8 border-t border-line pt-6 dark:border-line-dark">
-    <h2
-      id="comments-title"
-      class="m-0 text-3xs font-semibold uppercase tracking-nav text-muted dark:text-muted-dark"
-    >
-      Comments
-    </h2>
-  </div>
+  <h2 id="comments-title" class="mb-[var(--space-lg)] text-[var(--text-title)]">
+    Comments
+  </h2>
   <div class="giscus"></div>
   <script
     src="https://giscus.app/client.js"
@@ -22,7 +17,7 @@
     data-reactions-enabled="1"
     data-emit-metadata="0"
     data-input-position="bottom"
-    data-theme="preferred_color_scheme"
+    data-theme="light"
     data-lang="en"
     data-loading="lazy"
     crossorigin="anonymous"

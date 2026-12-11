@@ -30,7 +30,22 @@ export default defineConfig({
     },
   },
 
-  integrations: [react(), mdx(), sitemap(), robotsTxt()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/dead-projects'),
+    }),
+    robotsTxt({
+      policy: [
+        {
+          userAgent: '*',
+          allow: '/',
+          disallow: ['/dead-projects', '/dead-projects.html'],
+        },
+      ],
+    }),
+  ],
   vite: {
     optimizeDeps: {
       // Prebundle the worker renderer and actions together to avoid stale chunks and duplicate React instances.

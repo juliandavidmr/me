@@ -26,7 +26,6 @@ test('home and project index keep the same visual project order', async () => {
       );
       assert.deepEqual(names, [
         'Brebify',
-        'Loomca',
         'EstampaPaya',
         'News Verifier',
         'Audio Split',
@@ -60,16 +59,26 @@ test('existing reading, tools and games remain reachable', async () => {
   );
 });
 
-test('Loomca preview has no manual controls on home or projects', async () => {
+test('Loomca is retired to the unindexed dead projects page and linked only in footer', async () => {
   await Promise.all(
     ['/', '/projects/'].map(async (path) => {
       const html = await readPage(path);
-      assert.equal([...html.matchAll(/<loomca-preview\b/g)].length, 1);
-      assert.doesNotMatch(html, /data-preview-live/);
-      assert.doesNotMatch(html, /data-preview-image|Show image/);
-      assert.doesNotMatch(html, /<iframe\b/);
+      assert.doesNotMatch(html, /data-project="Loomca"/);
+      const nav =
+        html.match(/<nav[^>]*aria-label="Primary navigation"[\s\S]*?<\/nav>/)?.[0] ||
+        '';
+      assert.doesNotMatch(nav, /\/dead-projects/);
+      const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] || '';
+      assert.match(footer, /href="\/dead-projects\/"/);
     }),
   );
+
+  const deadHtml = await readPage('/dead-projects/');
+  assert.match(deadHtml, /<meta[^>]*name="robots"[^>]*content="noindex,\s*nofollow"/);
+  assert.match(deadHtml, /Loomca/);
+  assert.match(deadHtml, /loomca\.com/);
+  assert.match(deadHtml, /for sale/i);
+  assert.match(deadHtml, /mailto:iamjuliand\.retype181@aleeas\.com/);
 });
 
 test('featured image captions link to their project websites on both pages', async () => {
@@ -81,19 +90,17 @@ test('featured image captions link to their project websites on both pages', asy
       ].map((match) => match[1]);
       assert.deepEqual(links, [
         'https://brebify.com/',
-        'https://loomca.com/',
         'https://www.estampapaya.com/',
       ]);
     }),
   );
 });
 
-test('the introduction emphasizes Julian without changing its copy', async () => {
+test('the introduction leads with the full name and Senior Product Engineer role without repeating Julian', async () => {
   const html = await readPage('/');
-  assert.ok(
-    /I’m\s*<strong[^>]*>Julian<\/strong>\./.test(html),
-    'Julian should be emphasized',
-  );
+  assert.match(html, /<h1[^>]*>\s*Julian David Mora Ramos\s*<\/h1>/);
+  assert.match(html, /Senior Product Engineer building AI-powered tools/);
+  assert.doesNotMatch(html, /I’m\s*<strong[^>]*>Julian<\/strong>\./);
 });
 
 test('homepage writing cards use English copy and preserve article destinations', async () => {
@@ -214,4 +221,36 @@ test('translated articles preserve existing heading fragment links', async () =>
         assert.ok(html.includes(`id="${id}"`), `${path}#${id}`);
     }),
   );
+});
+
+test('home embeds Brebify and EstampaPaya via live-preview with static image fallbacks', async () => {
+  const html = await readPage('/');
+  assert.match(
+    html,
+    /<live-preview[^>]*data-preview-src="https:\/\/brebify\.com\/"[^>]*>[\s\S]*?<img[^>]*src="\/assets\/projects\/brebify\.jpg"[\s\S]*?<\/live-preview>/,
+  );
+  assert.match(
+    html,
+    /<live-preview[^>]*data-preview-src="https:\/\/www\.estampapaya\.com\/"[^>]*>[\s\S]*?<img[^>]*src="\/assets\/projects\/estampapaya\.jpg"[\s\S]*?<\/live-preview>/,
+  );
+});
+
+test('preview-check endpoint detects embeddability and rejects unlisted URLs', async () => {
+  const brebifyRes = await fetch(
+    new URL('/api/preview-check?url=https://brebify.com/', base),
+  );
+  assert.equal(brebifyRes.status, 200);
+  assert.deepEqual(await brebifyRes.json(), { embeddable: true });
+
+  const estampaRes = await fetch(
+    new URL('/api/preview-check?url=https://www.estampapaya.com/', base),
+  );
+  assert.equal(estampaRes.status, 200);
+  assert.deepEqual(await estampaRes.json(), { embeddable: false });
+
+  const disallowedRes = await fetch(
+    new URL('/api/preview-check?url=https://example.com/', base),
+  );
+  assert.equal(disallowedRes.status, 400);
+  assert.deepEqual(await disallowedRes.json(), { embeddable: false });
 });

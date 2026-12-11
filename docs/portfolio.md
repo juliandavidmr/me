@@ -34,18 +34,6 @@ relative paths and do not require it. Cloudflare's Node compatibility supplies
 late SSR dependency optimization invalidating chunk URLs during first requests.
 No dependencies were added or upgraded.
 
-## Loomca live preview
+## Project preview
 
-Only Loomca has a live iframe. The initial HTML contains the static image;
-client initialization automatically creates a sandboxed iframe with
-a fixed 1280 × 720 desktop viewport, scaled to its container via ResizeObserver.
-The image remains visible until load. There are no manual preview controls.
-A missing load event after 5 seconds restores the image and announces the timeout.
-A load event clears the timer; a reported error also restores the image.
-
-Cross-origin browsers can emit load even for blocked or failed content, so this
-is a timeout fallback, not a guarantee of iframe health. No Loomca changes or
-cross-origin message protocol are required.
-Client navigation disconnects the observer, cancels the timer, and removes the
-frame. Run `npm run test:preview` for deterministic timer/lifecycle tests (Node
-22.14+ with native TypeScript stripping); use the live site for browser checks.
+Featured projects (`Brebify` and `EstampaPaya`) render their static screenshots from `public/assets/projects/` inside a link that reveals a `"View ↗"` button on hover or keyboard focus to open the live website in a new tab. External iframes were removed so initial page loads stay fast and reliable.

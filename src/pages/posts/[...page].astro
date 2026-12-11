@@ -1,9 +1,9 @@
 ---
 import type { FrontmatterPage } from 'astro-boilerplate-components';
 
+import { Footer } from '@/partials/Footer';
 import { frame, Navbar } from '@/partials/Navbar';
 import Base from '@/templates/Base.astro';
-import { cn } from '@/utils/cn';
 import { sortByDate } from '@/utils/Posts';
 
 type GetStaticPaths = {
@@ -42,74 +42,48 @@ const formatDate = (date: string | Date) =>
 <Base head={{ title, description }}>
   <Navbar active="writing" />
 
-  <main class={cn(frame, 'min-h-screen py-24 max-sm:pt-16')}>
-    <p class="text-2xs font-semibold uppercase tracking-[.2em]">
-      Writing <b class="text-accent">/</b>
-    </p>
-    <h1
-      class="my-8 max-w-3xl text-[clamp(3.625rem,7vw,6.375rem)] font-medium leading-display tracking-display"
-    >
-      Ideas made<br />explicit<span class="text-accent">.</span>
-    </h1>
-    <p class="mb-20 max-w-lg text-xs text-muted dark:text-muted-dark">
-      Essays, technical notes, stories, and experiments collected over time.
-    </p>
+  <main id="main-content" class={frame}>
+    <header class="writing-header">
+      <h1>Writing</h1>
+      <p class="lead writing-intro">
+        Essays, technical notes, stories, and experiments collected over time.
+      </p>
+    </header>
 
-    <div class="border-t border-line dark:border-line-dark">
+    <section class="writing-index opens" aria-label="Published articles">
       {
         page.data.map((post) => (
-          <a
-            class="group grid gap-3 border-b border-line py-8 no-underline transition-colors hover:bg-accent/2.5 dark:border-line-dark sm:grid-cols-6 sm:items-center sm:gap-8"
-            href={post.url.replace(/^\/posts/, '')}
-          >
-            <time class="text-3xs uppercase tracking-label text-muted dark:text-muted-dark">
-              {formatDate(post.frontmatter.pubDate)}
-            </time>
-            <div class="sm:col-span-4">
-              <h2 class="text-xl font-medium tracking-title transition-transform group-hover:translate-x-1 sm:text-2xl">
-                {post.frontmatter.title.trim()}
-              </h2>
-              <p class="mt-2 max-w-2xl text-xs leading-copy text-muted dark:text-muted-dark">
-                {post.frontmatter.description}
-              </p>
+          <a class="index-row" href={post.url.replace(/^\/posts/, '')}>
+            <time class="num">{formatDate(post.frontmatter.pubDate)}</time>
+            <div class="index-copy">
+              <h2>{post.frontmatter.title.trim()}</h2>
+              <p>{post.frontmatter.description}</p>
             </div>
-            <div class="flex items-center justify-between gap-4 sm:justify-end">
-              <span class="text-3xs uppercase tracking-label text-muted dark:text-muted-dark">
-                {post.frontmatter.tags?.slice(0, 2).join(', ') || 'Journal'}
-              </span>
-              <span aria-hidden="true">→</span>
-            </div>
+            <span class="index-tags">
+              {post.frontmatter.tags?.slice(0, 2).join(', ') || 'Journal'}
+            </span>
           </a>
         ))
       }
-    </div>
+    </section>
 
-    <nav
-      class="mt-12 flex items-center justify-between text-3xs font-semibold uppercase tracking-nav"
-      aria-label="Pagination"
-    >
+    <nav class="pagination" aria-label="Pagination">
       {
         page.url.prev ? (
-          <a
-            class="no-underline transition-colors hover:text-accent"
-            href={page.url.prev}
-          >
-            ← Newer
+          <a class="btn btn--secondary" href={page.url.prev}>
+            Newer posts
           </a>
         ) : (
           <span />
         )
       }
-      <span class="text-muted dark:text-muted-dark">
-        {page.currentPage} / {page.lastPage}
+      <span class="pagination-status num">
+        Page {page.currentPage} of {page.lastPage}
       </span>
       {
         page.url.next ? (
-          <a
-            class="no-underline transition-colors hover:text-accent"
-            href={page.url.next}
-          >
-            Older →
+          <a class="btn btn--secondary" href={page.url.next}>
+            Older posts
           </a>
         ) : (
           <span />
@@ -117,11 +91,109 @@ const formatDate = (date: string | Date) =>
       }
     </nav>
 
-    <a
-      class="mt-20 inline-block text-3xs uppercase tracking-nav text-muted no-underline transition-colors hover:text-accent dark:text-muted-dark"
-      href="/"
-    >
-      ← Return to journal
-    </a>
+    <p class="back-portfolio">
+      <a class="inline-link" href="/">Back to portfolio</a>
+    </p>
   </main>
+
+  <Footer />
 </Base>
+
+<style>
+  .writing-header {
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+  .writing-intro {
+    margin-top: var(--space-md);
+    color: var(--color-ink-2);
+  }
+  .writing-index {
+    padding-top: 0;
+  }
+  .index-row {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) minmax(0, 12rem);
+    gap: var(--gap-columns);
+    align-items: baseline;
+    padding: var(--space-lg) var(--space-xs);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    text-decoration: none;
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+  .index-row:hover {
+    background: var(--color-paper-2);
+  }
+  .index-row time {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-variation-settings: "opsz" 12;
+    color: var(--color-muted);
+  }
+  .index-copy {
+    min-width: 0;
+  }
+  .index-copy h2 {
+    font-size: var(--text-title);
+    line-height: 1.15;
+    color: var(--color-ink);
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .index-copy p {
+    margin-top: var(--space-xs);
+    font-size: var(--text-md);
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+  .index-tags {
+    justify-self: end;
+    text-align: right;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-variation-settings: "opsz" 12;
+    color: var(--color-muted);
+  }
+  .pagination {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: var(--space-2xl);
+  }
+  .pagination > :first-child {
+    justify-self: start;
+  }
+  .pagination > :last-child {
+    justify-self: end;
+  }
+  .pagination-status {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-variation-settings: "opsz" 12;
+    color: var(--color-muted);
+  }
+  .back-portfolio {
+    margin-top: var(--space-xl);
+  }
+  .inline-link {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-variation-settings: "opsz" 12;
+    color: var(--color-ink);
+  }
+  @media (max-width: 52rem) {
+    .index-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+    }
+    .index-tags {
+      justify-self: start;
+      text-align: left;
+    }
+  }
+</style>
