@@ -32,7 +32,7 @@ test('home and project index keep the same visual project order', async () => {
         'Open Game Arena',
         'Vocabulary Maze',
       ]);
-      const images = [...html.matchAll(/src="(\/assets\/projects\/[^\"]+)"/g)];
+      const images = [...html.matchAll(/src="(\/assets\/projects\/[^"]+)"/g)];
       assert.ok(images.length >= 4);
       await Promise.all(
         images.map(async (match) => {
@@ -65,8 +65,9 @@ test('Loomca is retired to the unindexed dead projects page and linked only in f
       const html = await readPage(path);
       assert.doesNotMatch(html, /data-project="Loomca"/);
       const nav =
-        html.match(/<nav[^>]*aria-label="Primary navigation"[\s\S]*?<\/nav>/)?.[0] ||
-        '';
+        html.match(
+          /<nav[^>]*aria-label="Primary navigation"[\s\S]*?<\/nav>/,
+        )?.[0] || '';
       assert.doesNotMatch(nav, /\/dead-projects/);
       const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] || '';
       assert.match(footer, /href="\/dead-projects\/"/);
@@ -74,7 +75,10 @@ test('Loomca is retired to the unindexed dead projects page and linked only in f
   );
 
   const deadHtml = await readPage('/dead-projects/');
-  assert.match(deadHtml, /<meta[^>]*name="robots"[^>]*content="noindex,\s*nofollow"/);
+  assert.match(
+    deadHtml,
+    /<meta[^>]*name="robots"[^>]*content="noindex,\s*nofollow"/,
+  );
   assert.match(deadHtml, /Loomca/);
   assert.match(deadHtml, /loomca\.com/);
   assert.match(deadHtml, /for sale/i);
@@ -252,8 +256,14 @@ test('home exposes normalized canonical, social image, rel=me links, and Person/
   assert.match(ogResponse.headers.get('content-type'), /^image\/png/);
   assert.match(html, /"@type":"Person"/);
   assert.match(html, /"@type":"WebSite"/);
-  assert.match(html, /rel="me[^"]*"[^>]*href="https:\/\/github\.com\/juliandavidmr"|href="https:\/\/github\.com\/juliandavidmr"[^>]*rel="me[^"]*"/);
-  assert.match(html, /rel="me[^"]*"[^>]*href="https:\/\/www\.linkedin\.com\/in\/juliandavidmr\/"|href="https:\/\/www\.linkedin\.com\/in\/juliandavidmr\/"[^>]*rel="me[^"]*"/);
+  assert.match(
+    html,
+    /rel="me[^"]*"[^>]*href="https:\/\/github\.com\/juliandavidmr"|href="https:\/\/github\.com\/juliandavidmr"[^>]*rel="me[^"]*"/,
+  );
+  assert.match(
+    html,
+    /rel="me[^"]*"[^>]*href="https:\/\/www\.linkedin\.com\/in\/juliandavidmr\/"|href="https:\/\/www\.linkedin\.com\/in\/juliandavidmr\/"[^>]*rel="me[^"]*"/,
+  );
 });
 
 test('about page matches current role, timezone, and active projects', async () => {

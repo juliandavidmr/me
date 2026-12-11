@@ -34,7 +34,6 @@ export const VocabularyMazeLoader = ({ status }: VocabularyMazeLoaderProps) => (
             <div className="relative mx-auto grid size-40 grid-cols-5 gap-2">
               {Array.from({ length: 25 }, (_, index) => (
                 <span
-                  // eslint-disable-next-line react/no-array-index-key
                   key={index}
                   className={
                     index === 2 ||

@@ -46,7 +46,9 @@ for (const entry of entries) {
 
   await mkdir(imageDir, { recursive: true });
   for (const [index, source] of imageUrls.entries()) {
-    const normalizedSource = source.startsWith('//') ? `https:${source}` : source;
+    const normalizedSource = source.startsWith('//')
+      ? `https:${source}`
+      : source;
     const sourceUrl = new URL(normalizedSource);
     const extension =
       path.extname(sourceUrl.pathname).match(/^\.[a-zA-Z0-9]{2,5}$/)?.[0] ??
@@ -55,7 +57,9 @@ for (const entry of entries) {
     const publicPath = `/assets/blog/${year}/${month}/${slug}/${filename}`;
     const response = await fetch(normalizedSource);
     if (!response.ok) {
-      throw new Error(`Could not download ${normalizedSource}: ${response.status}`);
+      throw new Error(
+        `Could not download ${normalizedSource}: ${response.status}`,
+      );
     }
     await writeFile(
       path.join(imageDir, filename),
@@ -78,7 +82,10 @@ for (const entry of entries) {
     `commentsCount: ${comments}`,
     `images: ${JSON.stringify(localImages)}`,
     ...(localImages.length
-      ? [`imgSrc: ${yamlString(localImages[0])}`, `imgAlt: ${yamlString(title)}`]
+      ? [
+          `imgSrc: ${yamlString(localImages[0])}`,
+          `imgAlt: ${yamlString(title)}`,
+        ]
       : []),
     '---',
     '',

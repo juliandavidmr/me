@@ -1,5 +1,3 @@
-/* eslint-disable no-await-in-loop, no-bitwise, no-console, no-restricted-syntax */
-
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
 

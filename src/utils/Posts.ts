@@ -1,7 +1,13 @@
-import type {
-  IFrontmatter,
-  MarkdownInstance,
-} from 'astro-boilerplate-components';
+import type { MarkdownInstance } from 'astro';
+
+export interface IFrontmatter {
+  title: string;
+  description: string;
+  pubDate: string;
+  imgSrc: string;
+  imgAlt: string;
+  draft: boolean;
+}
 
 export interface PostFrontmatter extends IFrontmatter {
   updatedDate?: string;
