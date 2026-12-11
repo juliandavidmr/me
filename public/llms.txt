@@ -1,14 +1,15 @@
 # Julian David Mora Ramos
 
-> Senior Product Engineer (AI Product Engineer) with 10 years shipping web software. 100% remote, based in Colombia.
+> Senior Product Engineer (AI Product Engineer) with 10 years shipping web software. 100% remote from Bogotá, Colombia (America/Bogota, UTC-5).
 
 ## Profile
 
 - Name: Julian David Mora Ramos (Julian David)
 - Role: Senior Product Engineer / AI Product Engineer
 - Focus: AI-powered tools, interactive products, and frontend systems
+- Stack: TypeScript, React, Astro, Node.js, Bun, Python, AI Agents, MCP, WebAssembly
 - Availability: Open to remote Senior Product Engineer roles
-- Location: Colombia (remote)
+- Location: Bogotá, Colombia (America/Bogota, UTC-5 · 100% remote)
 - Email: iamjuliand.retype181@aleeas.com
 - Website: https://iamjuliand.com/
 - GitHub: https://github.com/juliandavidmr

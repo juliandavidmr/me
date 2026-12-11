@@ -243,11 +243,33 @@ test('home exposes normalized canonical, social image, rel=me links, and Person/
     html,
     /<link rel="canonical" href="https:\/\/iamjuliand\.com\/">/,
   );
-  assert.match(html, /<meta property="og:image" content="https:\/\/iamjuliand\.com\/assets\/projects\/brebify\.jpg">/);
+  assert.match(
+    html,
+    /<meta property="og:image" content="https:\/\/iamjuliand\.com\/assets\/og-image\.png">/,
+  );
+  const ogResponse = await fetch(new URL('/assets/og-image.png', base));
+  assert.equal(ogResponse.status, 200);
+  assert.match(ogResponse.headers.get('content-type'), /^image\/png/);
   assert.match(html, /"@type":"Person"/);
   assert.match(html, /"@type":"WebSite"/);
   assert.match(html, /rel="me[^"]*"[^>]*href="https:\/\/github\.com\/juliandavidmr"|href="https:\/\/github\.com\/juliandavidmr"[^>]*rel="me[^"]*"/);
   assert.match(html, /rel="me[^"]*"[^>]*href="https:\/\/www\.linkedin\.com\/in\/juliandavidmr\/"|href="https:\/\/www\.linkedin\.com\/in\/juliandavidmr\/"[^>]*rel="me[^"]*"/);
+});
+
+test('about page matches current role, timezone, and active projects', async () => {
+  const html = await readPage('/about/');
+  assert.match(html, /Senior Product Engineer/);
+  assert.match(html, /Bogotá/);
+  assert.match(html, /UTC-5/);
+  assert.match(
+    html,
+    /href="https:\/\/brebify\.com\/"[^>]*target="_blank"[^>]*>[\s\S]*?Brebify/,
+  );
+  assert.match(
+    html,
+    /href="https:\/\/www\.estampapaya\.com\/"[^>]*target="_blank"[^>]*>[\s\S]*?EstampaPaya/,
+  );
+  assert.doesNotMatch(html, /Loomca/);
 });
 
 test('Spanish articles declare lang="es" and BlogPosting JSON-LD', async () => {

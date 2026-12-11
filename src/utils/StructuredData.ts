@@ -23,6 +23,7 @@ export const personSchema = (): JsonLd => ({
   email: `mailto:${CONTACT_EMAIL}`,
   address: {
     '@type': 'PostalAddress',
+    addressLocality: 'Bogotá',
     addressCountry: 'CO',
   },
   sameAs: [

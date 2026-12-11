@@ -2,6 +2,7 @@
 import { Footer } from '@/partials/Footer';
 import { frame, Navbar } from '@/partials/Navbar';
 import Base from '@/templates/Base.astro';
+import { featuredProjects, otherProjects } from '@/utils/Projects';
 import {
   personSchema,
   profilePageSchema,
@@ -12,13 +13,20 @@ const structuredData = [
   personSchema(),
   profilePageSchema(`${SITE_URL}/about`),
 ];
+
+const projectSite = Object.fromEntries([
+  ...featuredProjects.map((project) => [project.name, project.demo]),
+  ...otherProjects.map((project) => [project.name, project.href]),
+]);
 ---
 
 <Base
   head={{
-    title: 'About — Julian David, AI Product Engineer',
+    title: 'About — Julian David Mora Ramos, Senior Product Engineer',
     description:
-      'Julian David Mora Ramos builds AI-powered tools, interactive products, and browser utilities, and writes about the decisions and lessons behind them.',
+      'Julian David Mora Ramos is a Senior Product Engineer with 10 years shipping web software, working 100% remote from Bogotá, Colombia (UTC-5).',
+    keywords:
+      'Julian David Mora Ramos, Senior Product Engineer, AI Product Engineer, Remote, Bogotá Colombia, UTC-5, TypeScript, React, Astro, Node.js, Bun, Python, AI Agents, MCP, WebAssembly',
     type: 'profile',
     structuredData,
   }}
@@ -26,29 +34,102 @@ const structuredData = [
   <Navbar active="about" />
   <main id="main-content" class={`${frame} py-12`}>
     <h1 class="mb-8 text-5xl font-medium tracking-brand">
-      I’m Julian<span class="text-accent">.</span>
+      I’m Julian David Mora Ramos<span class="text-accent">.</span>
     </h1>
     <div class="max-w-2xl space-y-6 text-lg leading-copy">
       <p>
-        I’m an AI Product Engineer interested in turning complex workflows into
-        useful software.
+        I’m a <strong>Senior Product Engineer</strong> (AI Product Engineer)
+        with 10 years shipping web software, working 100% remote from Bogotá,
+        Colombia (America/Bogota, UTC-5). I focus on turning complex workflows
+        into AI-powered tools, interactive products, and resilient frontend
+        systems.
+      </p>
+      <dl
+        class="my-8 grid gap-4 border-y border-rule py-6 text-base sm:grid-cols-2"
+      >
+        <div>
+          <dt class="font-display text-sm font-semibold text-ink">Role</dt>
+          <dd class="m-0 text-ink-2">
+            Senior Product Engineer / AI Product Engineer
+          </dd>
+        </div>
+        <div>
+          <dt class="font-display text-sm font-semibold text-ink">
+            Experience
+          </dt>
+          <dd class="m-0 text-ink-2">10 years shipping web software</dd>
+        </div>
+        <div>
+          <dt class="font-display text-sm font-semibold text-ink">
+            Location &amp; Timezone
+          </dt>
+          <dd class="m-0 text-ink-2">
+            Bogotá, Colombia (America/Bogota, UTC-5 · 100% remote)
+          </dd>
+        </div>
+        <div>
+          <dt class="font-display text-sm font-semibold text-ink">
+            Core Stack
+          </dt>
+          <dd class="m-0 text-ink-2">
+            TypeScript, React, Astro, Node.js, Bun, Python, AI Agents, MCP,
+            WebAssembly
+          </dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="font-display text-sm font-semibold text-ink">
+            Availability
+          </dt>
+          <dd class="m-0 text-ink-2">
+            Open to remote Senior Product Engineer roles
+          </dd>
+        </div>
+      </dl>
+      <p>
+        My active independent products include{' '}
+        <a href={projectSite.Brebify} target="_blank" rel="noopener noreferrer"
+          ><strong>Brebify</strong></a
+        >, which turns a Bre-B alias into a printable QR payment counter card,
+        and{' '}
+        <a
+          href={projectSite.EstampaPaya}
+          target="_blank"
+          rel="noopener noreferrer"><strong>EstampaPaya</strong></a
+        >, an interactive 3D configurator for custom products built with Astro.
       </p>
       <p>
-        My independent projects include Brebify, which turns a Bre-B alias into
-        a printable QR counter card, EstampaPaya, which explores product
-        customization in 3D, and browser-first tools like News Verifier and
-        Audio Split.
+        I also build browser-first utilities, AI agent experiments, and learning
+        games—including{' '}
+        <a
+          href={projectSite['News Verifier']}
+          target="_blank"
+          rel="noopener noreferrer"><strong>News Verifier</strong></a
+        > (traceable AI claim verification),{' '}
+        <a
+          href={projectSite['Audio Split']}
+          target="_blank"
+          rel="noopener noreferrer"><strong>Audio Split</strong></a
+        > (local silence-aware audio splitting with Web Audio and FFmpeg WASM),{' '}
+        <a
+          href={projectSite['Open Game Arena']}
+          target="_blank"
+          rel="noopener noreferrer"><strong>Open Game Arena</strong></a
+        > (an observable chess arena for autonomous AI agents via MCP), and{' '}
+        <a
+          href={projectSite['Vocabulary Maze']}
+          target="_blank"
+          rel="noopener noreferrer"><strong>Vocabulary Maze</strong></a
+        >.
       </p>
       <p>
-        I also build smaller tools, AI agent experiments like Open Game Arena,
-        and learning games. They give me room to explore an idea, test an
-        interaction, and learn something I can bring to the next project.
+        This site brings that work together alongside technical case studies and
+        notes on the architecture, product tradeoffs, and lessons behind each
+        build.
       </p>
-      <p>
-        This site brings that work together with the decisions, limitations, and
-        lessons behind it.
-      </p>
-      <a class="inline-block" href="/projects/">Explore my projects ↗</a>
+      <div class="flex flex-wrap gap-6 pt-2">
+        <a class="inline-block" href="/projects/">Explore my projects ↗</a>
+        <a class="inline-block" href="/posts/">Read technical writing ↗</a>
+      </div>
     </div>
   </main>
   <Footer />
