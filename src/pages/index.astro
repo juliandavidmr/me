@@ -4,10 +4,15 @@ import { Footer } from '@/partials/Footer';
 import { frame, Navbar } from '@/partials/Navbar';
 import Base from '@/templates/Base.astro';
 import { AppConfig } from '@/utils/AppConfig';
+import { getAllPosts } from '@/utils/Posts';
+import {
+  personSchema,
+  profilePageSchema,
+  SITE_URL,
+  websiteSchema,
+} from '@/utils/StructuredData';
 
-const posts = Object.values(
-  import.meta.glob('./posts/**/*.md', { eager: true }),
-) as { url: string }[];
+const posts = getAllPosts();
 const writing = [
   {
     slug: 'loomca-compras-con-asistentes-de-ia-y-control-humano',
@@ -30,13 +35,26 @@ const writing = [
   },
 ]
   .map(({ slug, ...copy }) => {
-    const post = posts.find((entry) => entry.url.includes(slug));
+    const post = posts.find((entry) => entry.slug === slug);
     return post ? { ...copy, url: post.url } : undefined;
   })
   .filter((post) => post !== undefined);
+const structuredData = [
+  personSchema(),
+  websiteSchema(),
+  profilePageSchema(`${SITE_URL}/`),
+];
 ---
 
-<Base head={{ title: AppConfig.title, description: AppConfig.description }}>
+<Base
+  head={{
+    title: AppConfig.title,
+    description: AppConfig.description,
+    keywords:
+      'Julian David Mora Ramos, Senior Product Engineer, AI Product Engineer, TypeScript, React, Astro, Node.js, Bun, Python, AI Agents, MCP, WebAssembly, Frontend Systems',
+    structuredData,
+  }}
+>
   <Navbar />
   <main id="main-content" class={frame}>
     <section class="stage-hero" aria-labelledby="intro-title">
@@ -75,6 +93,13 @@ const writing = [
           <div>
             <dt>Focus</dt>
             <dd>AI tools, interactive products, and frontend systems</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              TypeScript, React, Astro, Node.js, Bun, Python, AI Agents, MCP,
+              WebAssembly
+            </dd>
           </div>
           <div>
             <dt>Availability</dt>
@@ -120,7 +145,7 @@ const writing = [
       <div class="writing-list">
         {
           writing.map((post) => (
-            <a class="writing-row" href={post.url.replace(/^\/posts/, '')}>
+            <a class="writing-row" href={post.url}>
               <h3>{post.title}</h3>
               <p>{post.description}</p>
             </a>

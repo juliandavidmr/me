@@ -3,13 +3,17 @@ import ProjectGallery from '@/components/ProjectGallery.astro';
 import { Footer } from '@/partials/Footer';
 import { frame, Navbar } from '@/partials/Navbar';
 import Base from '@/templates/Base.astro';
+import { projectsCollectionSchema, SITE_URL } from '@/utils/StructuredData';
+
+const structuredData = projectsCollectionSchema(`${SITE_URL}/projects`);
 ---
 
 <Base
   head={{
     title: 'Projects — Julian David',
     description:
-      'Independent projects in AI, interactive products, and tools. Explore Brebify, Loomca, EstampaPaya, and more.',
+      'Independent projects in AI, interactive products, and browser tools. Explore Brebify, EstampaPaya, News Verifier, Audio Split, and more.',
+    structuredData,
   }}
 >
   <Navbar active="projects" />

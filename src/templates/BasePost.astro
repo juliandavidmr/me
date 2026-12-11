@@ -1,39 +1,26 @@
 ---
-import type {
-  IFrontmatter,
-  MarkdownInstance,
-} from 'astro-boilerplate-components';
-
 import Comments from '@/partials/Comments.astro';
 import { Footer } from '@/partials/Footer';
 import { frame, Navbar } from '@/partials/Navbar';
 import Base from '@/templates/Base.astro';
 import { AppConfig } from '@/utils/AppConfig';
 import { cn } from '@/utils/cn';
-import { sortByDate } from '@/utils/Posts';
+import type { PostEntry, PostFrontmatter } from '@/utils/Posts';
+import { detectPostLang, getAllPosts } from '@/utils/Posts';
+import {
+  blogPostingSchema,
+  breadcrumbSchema,
+  SITE_URL,
+} from '@/utils/StructuredData';
 
-interface ArticleFrontmatter extends IFrontmatter {
-  updatedDate?: string;
-  author?: string;
-  tags?: string[];
-  images?: string[];
-  imgSrc?: string;
-  imgAlt?: string;
-  heroLayout?: 'normal' | 'wide' | 'full' | 'bleed' | 'screen';
-}
 export interface Props {
-  content: ArticleFrontmatter;
+  content: PostFrontmatter;
+  currentUrl?: string;
 }
-const { content } = Astro.props as Props;
+const { content, currentUrl } = Astro.props as Props;
 const articleTitle = content.title.trim();
 const title = `${articleTitle} — ${AppConfig.site_name}`;
-const allPosts = sortByDate(
-  Object.values(
-    import.meta.glob<MarkdownInstance<IFrontmatter>>('../pages/posts/**/*.md', {
-      eager: true,
-    }),
-  ),
-);
+const allPosts = getAllPosts();
 const currentIndex = allPosts.findIndex(
   (post) =>
     post.frontmatter.title === content.title &&
@@ -47,6 +34,34 @@ const olderPost =
 const heroImage = content.imgSrc || content.images?.[0];
 const updated = content.updatedDate || content.pubDate;
 const author = content.author || AppConfig.author;
+const postLang = detectPostLang(content);
+const canonicalPostUrl = currentUrl
+  ? `${SITE_URL}${currentUrl}`
+  : new URL(
+      Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, ''),
+      SITE_URL,
+    ).href;
+const absoluteHeroImage = heroImage
+  ? new URL(heroImage, SITE_URL).href
+  : undefined;
+const structuredData = [
+  blogPostingSchema({
+    headline: articleTitle,
+    description: content.description,
+    url: canonicalPostUrl,
+    datePublished: String(content.pubDate),
+    dateModified: String(updated),
+    authorName: author,
+    inLanguage: postLang,
+    keywords: content.tags,
+    image: absoluteHeroImage,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Writing', url: `${SITE_URL}/posts` },
+    { name: articleTitle, url: canonicalPostUrl },
+  ]),
+];
 const formatDate = (date: string | Date) =>
   new Intl.DateTimeFormat('en-CA', {
     year: 'numeric',
@@ -55,8 +70,7 @@ const formatDate = (date: string | Date) =>
   })
     .format(new Date(date))
     .replaceAll('-', '.');
-const publicPostUrl = (post?: MarkdownInstance<IFrontmatter>) =>
-  post?.url?.replace(/^\/posts/, '') || '/posts/';
+const publicPostUrl = (post?: PostEntry) => post?.url || '/posts/';
 const heroWidths = {
   normal: 'max-w-[44rem]',
   wide: 'max-w-[60rem]',
@@ -67,7 +81,21 @@ const heroWidths = {
 const tagsText = content.tags?.join(', ') || 'Journal';
 ---
 
-<Base head={{ title, description: content.description, type: 'article' }}>
+<Base
+  head={{
+    title,
+    description: content.description,
+    canonical: canonicalPostUrl,
+    image: heroImage,
+    imageAlt: content.imgAlt || articleTitle,
+    keywords: content.tags?.join(', '),
+    lang: postLang,
+    type: 'article',
+    publishedTime: String(content.pubDate),
+    modifiedTime: String(updated),
+    structuredData,
+  }}
+>
   <Navbar active="writing" />
 
   <main id="main-content" class={cn(frame, 'post-main')}>

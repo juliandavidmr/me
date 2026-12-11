@@ -41,7 +41,6 @@ export default defineConfig({
         {
           userAgent: '*',
           allow: '/',
-          disallow: ['/dead-projects', '/dead-projects.html'],
         },
       ],
     }),

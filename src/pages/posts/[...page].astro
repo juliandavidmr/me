@@ -1,26 +1,22 @@
 ---
-import type { FrontmatterPage } from 'astro-boilerplate-components';
+import type { Page } from 'astro';
 
 import { Footer } from '@/partials/Footer';
 import { frame, Navbar } from '@/partials/Navbar';
 import Base from '@/templates/Base.astro';
-import { sortByDate } from '@/utils/Posts';
+import type { PostEntry } from '@/utils/Posts';
+import { getAllPosts } from '@/utils/Posts';
 
 type GetStaticPaths = {
   paginate: any;
 };
 
 export async function getStaticPaths({ paginate }: GetStaticPaths) {
-  const allPosts = Object.values(
-    import.meta.glob('./**/*.md', { eager: true }),
-  );
-  const sortedPosts = sortByDate(allPosts);
-
-  return paginate(sortedPosts, { pageSize: 6 });
+  return paginate(getAllPosts(), { pageSize: 6 });
 }
 
 interface Props {
-  page: FrontmatterPage;
+  page: Page<PostEntry>;
 }
 
 const { page } = Astro.props as Props;
@@ -53,7 +49,7 @@ const formatDate = (date: string | Date) =>
     <section class="writing-index opens" aria-label="Published articles">
       {
         page.data.map((post) => (
-          <a class="index-row" href={post.url.replace(/^\/posts/, '')}>
+          <a class="index-row" href={post.url}>
             <time class="num">{formatDate(post.frontmatter.pubDate)}</time>
             <div class="index-copy">
               <h2>{post.frontmatter.title.trim()}</h2>

@@ -223,34 +223,41 @@ test('translated articles preserve existing heading fragment links', async () =>
   );
 });
 
-test('home embeds Brebify and EstampaPaya via live-preview with static image fallbacks', async () => {
+test('home renders featured projects as static images with a hover View button and no iframes', async () => {
   const html = await readPage('/');
+  assert.doesNotMatch(html, /<live-preview/i);
+  assert.doesNotMatch(html, /<iframe/i);
   assert.match(
     html,
-    /<live-preview[^>]*data-preview-src="https:\/\/brebify\.com\/"[^>]*>[\s\S]*?<img[^>]*src="\/assets\/projects\/brebify\.jpg"[\s\S]*?<\/live-preview>/,
+    /<a[^>]*class="project-frame[^"]*"[^>]*href="https:\/\/brebify\.com\/"[^>]*>[\s\S]*?<img[^>]*src="\/assets\/projects\/brebify\.jpg"[\s\S]*?<span[^>]*class="project-view-btn"[^>]*>\s*View ↗\s*<\/span>[\s\S]*?<\/a>/,
   );
   assert.match(
     html,
-    /<live-preview[^>]*data-preview-src="https:\/\/www\.estampapaya\.com\/"[^>]*>[\s\S]*?<img[^>]*src="\/assets\/projects\/estampapaya\.jpg"[\s\S]*?<\/live-preview>/,
+    /<a[^>]*class="project-frame[^"]*"[^>]*href="https:\/\/www\.estampapaya\.com\/"[^>]*>[\s\S]*?<img[^>]*src="\/assets\/projects\/estampapaya\.jpg"[\s\S]*?<span[^>]*class="project-view-btn"[^>]*>\s*View ↗\s*<\/span>[\s\S]*?<\/a>/,
   );
 });
 
-test('preview-check endpoint detects embeddability and rejects unlisted URLs', async () => {
-  const brebifyRes = await fetch(
-    new URL('/api/preview-check?url=https://brebify.com/', base),
+test('home exposes normalized canonical, social image, rel=me links, and Person/WebSite JSON-LD', async () => {
+  const html = await readPage('/');
+  assert.match(
+    html,
+    /<link rel="canonical" href="https:\/\/iamjuliand\.com\/">/,
   );
-  assert.equal(brebifyRes.status, 200);
-  assert.deepEqual(await brebifyRes.json(), { embeddable: true });
+  assert.match(html, /<meta property="og:image" content="https:\/\/iamjuliand\.com\/assets\/projects\/brebify\.jpg">/);
+  assert.match(html, /"@type":"Person"/);
+  assert.match(html, /"@type":"WebSite"/);
+  assert.match(html, /rel="me[^"]*"[^>]*href="https:\/\/github\.com\/juliandavidmr"|href="https:\/\/github\.com\/juliandavidmr"[^>]*rel="me[^"]*"/);
+  assert.match(html, /rel="me[^"]*"[^>]*href="https:\/\/www\.linkedin\.com\/in\/juliandavidmr\/"|href="https:\/\/www\.linkedin\.com\/in\/juliandavidmr\/"[^>]*rel="me[^"]*"/);
+});
 
-  const estampaRes = await fetch(
-    new URL('/api/preview-check?url=https://www.estampapaya.com/', base),
-  );
-  assert.equal(estampaRes.status, 200);
-  assert.deepEqual(await estampaRes.json(), { embeddable: false });
+test('Spanish articles declare lang="es" and BlogPosting JSON-LD', async () => {
+  const html = await readPage('/2026/03/podra-la-primera-agi-aburrirse.html');
+  assert.match(html, /<html lang="es"/);
+  assert.match(html, /"@type":"BlogPosting"/);
+});
 
-  const disallowedRes = await fetch(
-    new URL('/api/preview-check?url=https://example.com/', base),
-  );
-  assert.equal(disallowedRes.status, 400);
-  assert.deepEqual(await disallowedRes.json(), { embeddable: false });
+test('llms.txt is served with Julian David Mora Ramos profile', async () => {
+  const txt = await readPage('/llms.txt');
+  assert.match(txt, /Julian David Mora Ramos/);
+  assert.match(txt, /https:\/\/iamjuliand\.com\//);
 });

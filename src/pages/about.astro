@@ -2,13 +2,25 @@
 import { Footer } from '@/partials/Footer';
 import { frame, Navbar } from '@/partials/Navbar';
 import Base from '@/templates/Base.astro';
+import {
+  personSchema,
+  profilePageSchema,
+  SITE_URL,
+} from '@/utils/StructuredData';
+
+const structuredData = [
+  personSchema(),
+  profilePageSchema(`${SITE_URL}/about`),
+];
 ---
 
 <Base
   head={{
     title: 'About — Julian David, AI Product Engineer',
     description:
-      'Julian David builds AI-powered tools and interactive products, and writes about the decisions and lessons behind them.',
+      'Julian David Mora Ramos builds AI-powered tools, interactive products, and browser utilities, and writes about the decisions and lessons behind them.',
+    type: 'profile',
+    structuredData,
   }}
 >
   <Navbar active="about" />
@@ -23,14 +35,14 @@ import Base from '@/templates/Base.astro';
       </p>
       <p>
         My independent projects include Brebify, which turns a Bre-B alias into
-        a printable QR counter card, Loomca, which connects business information
-        with AI assistants, and EstampaPaya, which explores product customization
-        in 3D.
+        a printable QR counter card, EstampaPaya, which explores product
+        customization in 3D, and browser-first tools like News Verifier and
+        Audio Split.
       </p>
       <p>
-        I also build smaller tools and games. They give me room to explore an
-        idea, test an interaction, and learn something I can bring to the next
-        project.
+        I also build smaller tools, AI agent experiments like Open Game Arena,
+        and learning games. They give me room to explore an idea, test an
+        interaction, and learn something I can bring to the next project.
       </p>
       <p>
         This site brings that work together with the decisions, limitations, and

@@ -35,13 +35,15 @@ const Footer = () => (
         >
           <a
             className="whitespace-nowrap"
-            href="https://github.com/anlijudavid"
+            href="https://github.com/juliandavidmr"
+            rel="me noopener noreferrer"
           >
             GitHub
           </a>
           <a
             className="whitespace-nowrap"
             href="https://www.linkedin.com/in/juliandavidmr/"
+            rel="me noopener noreferrer"
           >
             LinkedIn
           </a>
@@ -67,6 +69,7 @@ const Footer = () => (
           <a
             className="whitespace-nowrap text-muted no-underline hover:text-ink"
             href="/dead-projects/"
+            rel="nofollow"
           >
             Dead projects
           </a>
