@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1272 716" role="img" aria-labelledby="title">
+  <title id="title">Illustrative Kiloclip route over mountain terrain</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#101e28"/>
+      <stop offset="1" stop-color="#253d42"/>
+    </linearGradient>
+    <linearGradient id="land" x2=".4" y2="1">
+      <stop stop-color="#6a9482"/>
+      <stop offset="1" stop-color="#234943"/>
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop stop-color="#35504a"/>
+      <stop offset="1" stop-color="#182a30"/>
+    </linearGradient>
+    <clipPath id="top"><path d="M80 403 492 169 676 104 1194 302 788 551 569 608Z"/></clipPath>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1272v716H0z"/>
+  <path fill="url(#side)" d="M80 403 569 608 788 551 1194 302v75L788 625 569 682 80 475Z"/>
+  <path fill="url(#land)" d="M80 403 492 169 676 104 1194 302 788 551 569 608Z"/>
+  <g clip-path="url(#top)">
+    <path fill="#4f796b" d="m2 425 224-126 109 36 157-166 88 67 96-132 132 104 149-1 193 84 130 33-399 190-124-58-173 150-174-78Z"/>
+    <path fill="#90ae91" opacity=".65" d="m70 420 199-111 60 29 163-169 88 67-33 86-133 1-113 104 51 67-63 25Z"/>
+    <path fill="#9eb99b" opacity=".72" d="m492 169 88 67 96-132 132 104-95 12-47 53-77-16-47 65Z"/>
+    <path fill="#345e56" d="m554 608 136-153 102 38 151-129 201-46-355 233Z"/>
+    <g fill="none" stroke="#b6d1b0" stroke-width="2" opacity=".37">
+      <path d="M68 416Q210 346 311 374T517 242 711 186 992 275 1204 294"/>
+      <path d="M85 440Q241 369 336 396T534 276 713 226 985 304 1195 320"/>
+      <path d="M117 466Q260 396 365 418T553 311 719 262 981 335 1160 352"/>
+      <path d="M156 490Q294 425 396 450T574 347 728 305 959 366 1121 379"/>
+      <path d="M199 517Q338 458 430 479T604 387 746 349 945 401 1079 412"/>
+      <path d="M237 540Q367 491 464 509T636 427 756 390 905 432 1040 445"/>
+      <path d="M289 562Q419 522 501 539T669 465 775 429 902 465 995 478"/>
+      <path d="M337 587Q461 552 536 571T703 500 789 467 881 502 939 512"/>
+    </g>
+    <path d="M275 448 347 415 404 418 446 385 480 345 531 350 575 322 608 279 660 287 710 254 773 270 821 244 884 259 945 295" fill="none" stroke="#142d2a" stroke-width="17" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/>
+    <path d="M275 442 347 409 404 412 446 379 480 339 531 344 575 316 608 273 660 281 710 248 773 264 821 238 884 253 945 289" fill="none" stroke="#f8ca6a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#f8ca6a" stroke="#132a28" stroke-width="4"><circle cx="275" cy="442" r="10"/><circle cx="608" cy="273" r="9"/><circle cx="945" cy="289" r="10"/></g>
+  </g>
+  <g fill="#eef2e4" font-family="system-ui,sans-serif">
+    <text x="76" y="78" font-size="26" font-weight="700" letter-spacing="1">KILOCLIP</text>
+    <text x="76" y="112" font-size="19" opacity=".75">3D ROUTE STUDIO</text>
+  </g>
+  <g stroke="#d3e2d0" stroke-width="2" fill="none" opacity=".7"><path d="M1116 609h76"/><path d="M1116 601v16m76-16v16"/></g>
+</svg>

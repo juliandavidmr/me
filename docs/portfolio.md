@@ -37,3 +37,6 @@ No dependencies were added or upgraded.
 ## Project preview
 
 Featured projects (`Brebify` and `EstampaPaya`) render their static screenshots from `public/assets/projects/` inside a link that reveals a `"View ↗"` button on hover or keyboard focus to open the live website in a new tab. External iframes were removed so initial page loads stay fast and reliable.
+
+Kiloclip uses an original illustrative route cover (not a screenshot or a real map).
+It links to the public 3D studio; no private GPX, photos or location data are used.

@@ -27,6 +27,7 @@ test('home and project index keep the same visual project order', async () => {
       assert.deepEqual(names, [
         'Brebify',
         'EstampaPaya',
+        'Kiloclip — 3D Route Studio',
         'News Verifier',
         'Audio Split',
         'Open Game Arena',
@@ -95,6 +96,7 @@ test('featured image captions link to their project websites on both pages', asy
       assert.deepEqual(links, [
         'https://brebify.com/',
         'https://www.estampapaya.com/',
+        'https://www.kiloclip.com/',
       ]);
     }),
   );
@@ -292,4 +294,16 @@ test('llms.txt is served with Julian David Mora Ramos profile', async () => {
   const txt = await readPage('/llms.txt');
   assert.match(txt, /Julian David Mora Ramos/);
   assert.match(txt, /https:\/\/iamjuliand\.com\//);
+});
+
+test('Kiloclip is linked from the gallery and profile and exposes its metadata', async () => {
+  for (const path of ['/', '/projects/', '/about/']) {
+    const html = await readPage(path);
+    assert.match(html, /href="https:\/\/www\.kiloclip\.com\/"/);
+  }
+  const html = await readPage('/projects/');
+  assert.match(html, /"name":"Kiloclip — 3D Route Studio"/);
+  const image = await fetch(new URL('/assets/projects/kiloclip.svg', base));
+  assert.equal(image.status, 200);
+  assert.match(image.headers.get('content-type'), /^image\/svg\+xml/);
 });

@@ -27,6 +27,7 @@
 
 - [Brebify](https://brebify.com/): Payments and Bre-B QR counter card builder.
 - [EstampaPaya](https://www.estampapaya.com/): 3D product customization configurator built with Astro (case study: https://iamjuliand.com/2026/04/estampapaya-disenar-productos-personalizados-3d).
+- [Kiloclip](https://www.kiloclip.com/): 3D route animation studio for GPX tracks or multi-stop trips, with customizable video export.
 - [News Verifier](https://news-verifier-pi.vercel.app/): AI tool for checking claims against traceable evidence.
 - [Audio Split](https://iamjuliand.com/audio-split): Browser-based audio splitter with silence-aware cuts using File API, PCM, and FFmpeg WASM.
 - [Open Game Arena](https://iamjuliand.com/2026/08/open-game-arena-ajedrez-para-agentes-autonomos-de-ia): Observable chess arena for autonomous AI agents using MCP.

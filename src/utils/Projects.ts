@@ -57,6 +57,18 @@ export const featuredProjects: FeaturedProject[] = [
     demo: 'https://www.estampapaya.com/',
     stack: ['Astro', '3D', 'Web Configurator'],
   },
+  {
+    name: 'Kiloclip — 3D Route Studio',
+    category: '3D, Maps, Video',
+    description:
+      'Turn a GPX track or a trip planned stop by stop into an animated 3D route. Customize the camera, terrain, and overlays, then export an MP4 video.',
+    image: '/assets/projects/kiloclip.svg',
+    alt: 'Illustration of an animated route winding over layered mountain terrain',
+    caption: 'Illustrative route preview',
+    href: 'https://www.kiloclip.com/',
+    demo: 'https://www.kiloclip.com/',
+    stack: ['3D', 'GPX', 'Video Export'],
+  },
 ];
 
 export const otherProjects: OtherProject[] = [
