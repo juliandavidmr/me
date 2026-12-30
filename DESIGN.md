@@ -4,7 +4,7 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
 
 ## System
 - Genre: editorial
-- Shape of the first page: Bento Grid
+- Shape of the first page: Index-First, one column
 - Theme: Editorial
 - Axes: light/display-condensed/chromatic-green · posture: restrained
 
@@ -34,6 +34,11 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
 }
 ```
 The spacing scale, the type scale, the easings and the durations are the scaffold's and live in `tokens.css`.
+
+## Layout
+- One column, `--container: 45rem` (720px, gutters included), on every page. Only interactive tools widen it, through `.tool-frame` (`--container-tool: 72rem`).
+- Separators are `--rule-hair`; `--rule-heavy` is only for blockquotes.
+- Copy budget: a title and at most one short line per item. Archive rows are a title and a date.
 
 ## Controls
 - Primary: `--color-ink` fill with `--color-paper` text · `0px` radius · `48px` min-height

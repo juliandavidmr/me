@@ -1,7 +1,6 @@
 ---
 import { frame, Navbar } from '@/partials/Navbar';
 import Base from '@/templates/Base.astro';
-import { cn } from '@/utils/cn';
 
 interface Props {
   eyebrow: string;
@@ -19,47 +18,50 @@ if (eyebrow === 'About') active = 'about';
 
 <Base head={{ title: `${title} — Julian David`, description }}>
   <Navbar active={active} />
-  <main class={cn(frame, 'min-h-[calc(100vh-6rem)] py-24 max-sm:pt-16')}>
-    <p class="text-2xs font-semibold uppercase tracking-[.2em]">
-      {eyebrow}
-      <b class="text-accent">/</b>
-    </p>
-    <h1
-      class="my-8 mb-5 max-w-3xl text-[clamp(3.625rem,7vw,6.375rem)] font-medium leading-display tracking-display"
-    >
-      <span>{title}</span><i class="not-italic text-accent">.</i>
-    </h1>
-    <p class="mb-20 text-xl text-muted dark:text-white/80">
-      {description}
-    </p>
-    <div class="border-t border-line dark:border-line-dark">
-      {
-        items.map((item) => (
-          <a
-            class="group grid min-h-20 grid-cols-[8.125rem_1fr_12.5rem_1.25rem] items-center border-b border-line no-underline transition-colors hover:bg-accent/2.5 dark:border-line-dark max-sm:grid-cols-[1fr_1.25rem] max-sm:gap-2 max-sm:py-4"
-            href={item.href || '/'}
-          >
-            <time class="text-3xs uppercase tracking-label text-muted [font-variant-numeric:tabular-nums] dark:text-muted-dark">
-              {item.date}
-            </time>
-            <strong class="text-base font-medium transition-transform group-hover:translate-x-1 max-sm:col-start-1 max-sm:text-base">
-              {item.title}
-            </strong>
-            <span class="text-3xs uppercase tracking-label text-muted dark:text-muted-dark max-sm:col-start-1">
-              {item.meta}
-            </span>
-            <b class="font-normal max-sm:col-start-2 max-sm:row-span-3 max-sm:row-start-1">
-              →
-            </b>
-          </a>
-        ))
-      }
+  <main id="main-content" class={frame}>
+    <h1>{title}</h1>
+    <div class="journal-list">
+      {items.map((item) => (
+        <a class="journal-row" href={item.href || '/'}>
+          <strong>{item.title}</strong>
+          <time class="num">{item.date}</time>
+        </a>
+      ))}
     </div>
-    <a
-      class="mt-12 inline-block text-3xs uppercase tracking-[.12em] text-muted no-underline dark:text-muted-dark"
-      href="/"
-    >
-      ← Return to journal
-    </a>
   </main>
 </Base>
+
+<style>
+  h1 {
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+  .journal-list {
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .journal-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding: var(--space-md) 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 12;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .journal-row strong {
+    font-size: var(--text-md);
+    font-weight: 500;
+  }
+  .journal-row:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+  }
+  .journal-row time {
+    flex-shrink: 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+</style>

@@ -22,6 +22,11 @@ export default defineConfig({
     format: 'file',
   },
 
+  // Writing went from 8 pages to 2; keep the retired page URLs alive.
+  redirects: Object.fromEntries(
+    [3, 4, 5, 6, 7, 8].map((page) => [`/posts/${page}`, '/posts/2']),
+  ),
+
   markdown: {
     shikiConfig: {
       // Choose from Shiki's built-in themes (or add your own)

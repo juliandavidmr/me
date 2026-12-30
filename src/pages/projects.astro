@@ -17,14 +17,8 @@ const structuredData = projectsCollectionSchema(`${SITE_URL}/projects`);
   }}
 >
   <Navbar active="projects" />
-  <main id="main-content" class={`${frame} py-12`}>
-    <h1 class="mb-5 text-5xl font-medium tracking-brand">
-      Projects<span class="text-accent">.</span>
-    </h1>
-    <p class="mb-10 max-w-2xl text-base text-muted dark:text-muted-dark">
-      Independent projects, ordered by relevance—not by date. AI assistants,
-      interactive products, and smaller experiments.
-    </p>
+  <main id="main-content" class={`${frame} pt-[var(--space-2xl)]`}>
+    <h1 class="mb-[var(--space-xl)]">Projects</h1>
     <section id="projects" aria-label="Project gallery">
       <ProjectGallery />
     </section>

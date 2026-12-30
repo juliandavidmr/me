@@ -63,22 +63,10 @@ const structuredData = [
   ]),
 ];
 const formatDate = (date: string | Date) =>
-  new Intl.DateTimeFormat('en-CA', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  })
-    .format(new Date(date))
-    .replaceAll('-', '.');
+  new Intl.DateTimeFormat(postLang, { dateStyle: 'long' }).format(
+    new Date(date),
+  );
 const publicPostUrl = (post?: PostEntry) => post?.url || '/posts/';
-const heroWidths = {
-  normal: 'max-w-[44rem]',
-  wide: 'max-w-[60rem]',
-  full: 'max-w-full',
-  bleed: 'max-w-full',
-  screen: 'max-w-full',
-};
-const tagsText = content.tags?.join(', ') || 'Journal';
 ---
 
 <Base
@@ -100,42 +88,26 @@ const tagsText = content.tags?.join(', ') || 'Journal';
 
   <main id="main-content" class={cn(frame, 'post-main')}>
     <header class="post-header">
-      <a class="post-back" href="/posts/">All writing</a>
       <h1 class="post-title" transition:name="article-title">
         {articleTitle}
       </h1>
-      <dl class="post-meta">
-        <div>
-          <dt>Updated</dt>
-          <dd class="num">{formatDate(updated)}</dd>
-        </div>
-        <div>
-          <dt>Author</dt>
-          <dd>{author}</dd>
-        </div>
-        <div>
-          <dt>Topics</dt>
-          <dd>{tagsText}</dd>
-        </div>
-      </dl>
+      <p class="post-meta">
+        <time class="num" datetime={new Date(updated).toISOString()}>
+          {formatDate(updated)}
+        </time>
+      </p>
     </header>
 
-    {
-      heroImage && (
-        <figure
-          class={cn('post-hero', heroWidths[content.heroLayout || 'wide'])}
-          transition:name="article-hero-image"
-        >
-          <img
-            class="photo-frame"
-            src={heroImage}
-            alt={content.imgAlt || ''}
-            fetchpriority="high"
-          />
-          {content.imgAlt && <figcaption>{content.imgAlt}</figcaption>}
-        </figure>
-      )
-    }
+    {heroImage && (
+      <figure class="post-hero" transition:name="article-hero-image">
+        <img
+          class="photo-frame"
+          src={heroImage}
+          alt={content.imgAlt || ''}
+          fetchpriority="high"
+        />
+      </figure>
+    )}
 
     <article
       id="article-prose"
@@ -147,36 +119,27 @@ const tagsText = content.tags?.join(', ') || 'Journal';
 
     <Comments />
 
-    <footer class="post-footer opens">
-      <div class="post-colophon">
-        <p>Written by <strong>{author}</strong></p>
-        <p>Last updated <time class="num">{formatDate(updated)}</time></p>
-        <p>Topics: <span>{tagsText}</span></p>
-      </div>
+    <footer class="post-footer">
       <nav class="post-nav" aria-label="Article navigation">
-        {
-          olderPost ? (
-            <a class="post-nav-link" href={publicPostUrl(olderPost)}>
-              <span class="post-nav-label">Previous article</span>
-              <strong>{olderPost.frontmatter.title.trim()}</strong>
-            </a>
-          ) : (
-            <span />
-          )
-        }
-        {
-          newerPost ? (
-            <a
-              class="post-nav-link post-nav-next"
-              href={publicPostUrl(newerPost)}
-            >
-              <span class="post-nav-label">Next article</span>
-              <strong>{newerPost.frontmatter.title.trim()}</strong>
-            </a>
-          ) : (
-            <span />
-          )
-        }
+        {olderPost ? (
+          <a class="post-nav-link" href={publicPostUrl(olderPost)}>
+            <span class="post-nav-label">Previous article</span>
+            <strong>{olderPost.frontmatter.title.trim()}</strong>
+          </a>
+        ) : (
+          <span />
+        )}
+        {newerPost ? (
+          <a
+            class="post-nav-link post-nav-next"
+            href={publicPostUrl(newerPost)}
+          >
+            <span class="post-nav-label">Next article</span>
+            <strong>{newerPost.frontmatter.title.trim()}</strong>
+          </a>
+        ) : (
+          <span />
+        )}
       </nav>
     </footer>
   </main>
@@ -187,75 +150,37 @@ const tagsText = content.tags?.join(', ') || 'Journal';
 <style>
   .post-main {
     padding-top: var(--space-2xl);
-    padding-bottom: var(--space-2xl);
   }
   .post-header {
-    max-width: 60rem;
-    margin-inline: auto;
-    margin-bottom: var(--space-2xl);
-  }
-  .post-back {
-    display: inline-block;
-    margin-bottom: var(--space-lg);
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-muted);
+    margin-bottom: var(--space-xl);
   }
   .post-title {
-    max-width: 22ch;
+    max-width: 26ch;
     font-size: var(--text-display);
-    line-height: 0.96;
+    line-height: 1;
     overflow-wrap: break-word;
     min-width: 0;
     text-wrap: balance;
   }
   .post-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md) var(--space-2xl);
-    margin: var(--space-xl) 0 0;
-    padding-top: var(--space-md);
-    border-top: var(--rule-hair) solid var(--color-rule);
-  }
-  .post-meta > div {
-    display: flex;
-    gap: var(--space-xs);
-    align-items: baseline;
-  }
-  .post-meta dt {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-muted);
-  }
-  .post-meta dd {
-    margin: 0;
+    margin-top: var(--space-md);
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: 500;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-ink);
+    font-variation-settings: 'opsz' 12;
+    color: var(--color-muted);
   }
   .post-hero {
     width: 100%;
-    margin: 0 auto var(--space-2xl);
+    margin: 0 0 var(--space-xl);
   }
   .post-hero img {
     width: 100%;
     max-height: 75dvh;
     object-fit: cover;
   }
-  .post-hero figcaption {
-    margin-top: var(--space-xs);
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-  }
   .prose-editorial {
     max-width: 65ch;
-    margin-inline: auto;
     font-family: var(--font-body);
     font-size: 1.125rem;
     line-height: 1.7;
@@ -271,29 +196,39 @@ const tagsText = content.tags?.join(', ') || 'Journal';
   .prose-editorial :global(h4) {
     font-family: var(--font-display);
     font-weight: var(--display-weight);
-    font-variation-settings: "wdth" 75, "opsz" 96;
+    font-variation-settings:
+      'wdth' 75,
+      'opsz' 96;
     color: var(--color-ink);
     text-wrap: balance;
     overflow-wrap: break-word;
     min-width: 0;
   }
-  .prose-editorial :global(h1) {
+  /* Some posts open by repeating their title; keep the anchor, not the text. */
+  .prose-editorial > :global(h1:first-child) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .prose-editorial :global(h1:not(:first-child)) {
     margin: var(--space-2xl) 0 var(--space-md);
     font-size: var(--text-display-s);
   }
   .prose-editorial :global(h2) {
     margin: var(--space-2xl) 0 var(--space-md);
-    padding-top: var(--space-lg);
-    border-top: var(--rule-hair) solid var(--color-rule);
     font-size: var(--text-section);
   }
   .prose-editorial :global(h3) {
     margin: var(--space-xl) 0 var(--space-sm);
-    font-size: var(--text-2xl);
+    font-size: var(--text-title);
   }
   .prose-editorial :global(h4) {
     margin: var(--space-lg) 0 var(--space-xs);
-    font-size: var(--text-title);
+    font-size: var(--text-lg);
   }
   .prose-editorial :global(a) {
     color: var(--color-ink);
@@ -306,6 +241,12 @@ const tagsText = content.tags?.join(', ') || 'Journal';
   .prose-editorial :global(ol) {
     margin: 0 0 var(--space-lg);
     padding-left: var(--space-lg);
+  }
+  .prose-editorial :global(ul) {
+    list-style: disc;
+  }
+  .prose-editorial :global(ol) {
+    list-style: decimal;
   }
   .prose-editorial :global(li) {
     margin-bottom: var(--space-xs);
@@ -372,59 +313,37 @@ const tagsText = content.tags?.join(', ') || 'Journal';
     margin: var(--space-xl) 0;
   }
   .post-footer {
-    max-width: 60rem;
-    margin: var(--space-3xl) auto 0;
-  }
-  .post-colophon {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gap-columns);
-    padding-bottom: var(--space-xl);
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-muted);
-  }
-  .post-colophon strong,
-  .post-colophon time,
-  .post-colophon span {
-    color: var(--color-ink);
-    font-weight: 600;
+    margin-top: var(--space-2xl);
   }
   .post-nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap-columns);
     border-top: var(--rule-hair) solid var(--color-rule);
-    border-bottom: var(--rule-hair) solid var(--color-rule);
   }
   .post-nav-link {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-sm);
+    gap: var(--space-2xs);
     padding: var(--space-lg) 0;
     text-decoration: none;
   }
   .post-nav-next {
-    border-left: var(--rule-hair) solid var(--color-rule);
-    padding-left: var(--space-lg);
     text-align: right;
   }
   .post-nav-label {
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: 500;
-    font-variation-settings: "opsz" 12;
+    font-variation-settings: 'opsz' 12;
     color: var(--color-muted);
   }
   .post-nav-link strong {
     font-family: var(--font-display);
-    font-size: var(--text-title);
-    font-weight: var(--display-weight);
-    font-variation-settings: "wdth" 75, "opsz" 96;
-    line-height: 1.15;
+    font-size: var(--text-md);
+    font-weight: 500;
+    font-variation-settings: 'opsz' 12;
+    line-height: 1.4;
     color: var(--color-ink);
     text-wrap: balance;
   }
@@ -433,14 +352,11 @@ const tagsText = content.tags?.join(', ') || 'Journal';
     text-decoration-color: var(--color-accent);
   }
   @media (max-width: 48rem) {
-    .post-colophon,
     .post-nav {
       grid-template-columns: minmax(0, 1fr);
     }
     .post-nav-next {
-      border-left: 0;
       border-top: var(--rule-hair) solid var(--color-rule);
-      padding-left: 0;
       text-align: left;
     }
   }

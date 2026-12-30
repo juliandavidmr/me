@@ -25,9 +25,9 @@ test('home and project index keep the same visual project order', async () => {
         (match) => match[1],
       );
       assert.deepEqual(names, [
-        'Brebify',
-        'EstampaPaya',
         'Kiloclip — 3D Route Studio',
+        'EstampaPaya',
+        'Brebify',
         'News Verifier',
         'Audio Split',
         'Open Game Arena',
@@ -94,9 +94,9 @@ test('featured image captions link to their project websites on both pages', asy
         ...html.matchAll(/<figcaption[^>]*>\s*<a[^>]*href="([^"]+)"/g),
       ].map((match) => match[1]);
       assert.deepEqual(links, [
-        'https://brebify.com/',
-        'https://www.estampapaya.com/',
         'https://www.kiloclip.com/',
+        'https://www.estampapaya.com/',
+        'https://brebify.com/',
       ]);
     }),
   );

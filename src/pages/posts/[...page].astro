@@ -12,7 +12,7 @@ type GetStaticPaths = {
 };
 
 export async function getStaticPaths({ paginate }: GetStaticPaths) {
-  return paginate(getAllPosts(), { pageSize: 6 });
+  return paginate(getAllPosts(), { pageSize: 24 });
 }
 
 interface Props {
@@ -27,129 +27,121 @@ const title =
 const description =
   'Essays, technical notes, stories, and experiments by Julian David.';
 
+const years = [...new Set(page.data.map((post) => post.year))].map((year) => ({
+  year,
+  posts: page.data.filter((post) => post.year === year),
+}));
+
 const formatDate = (date: string | Date) =>
-  new Intl.DateTimeFormat('en', {
-    year: 'numeric',
-    month: 'short',
-    day: '2-digit',
-  }).format(new Date(date));
+  new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' }).format(
+    new Date(date),
+  );
 ---
 
 <Base head={{ title, description }}>
   <Navbar active="writing" />
 
   <main id="main-content" class={frame}>
-    <header class="writing-header">
-      <h1>Writing</h1>
-      <p class="lead writing-intro">
-        Essays, technical notes, stories, and experiments collected over time.
-      </p>
-    </header>
+    <h1 class="writing-title">Writing</h1>
 
-    <section class="writing-index opens" aria-label="Published articles">
-      {
-        page.data.map((post) => (
-          <a class="index-row" href={post.url}>
-            <time class="num">{formatDate(post.frontmatter.pubDate)}</time>
-            <div class="index-copy">
-              <h2>{post.frontmatter.title.trim()}</h2>
-              <p>{post.frontmatter.description}</p>
-            </div>
-            <span class="index-tags">
-              {post.frontmatter.tags?.slice(0, 2).join(', ') || 'Journal'}
-            </span>
-          </a>
-        ))
-      }
-    </section>
+    <div class="writing-index">
+      {years.map(({ year, posts }) => (
+        <section class="year" aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`} class="num">
+            {year}
+          </h2>
+          <ul>
+            {posts.map((post) => (
+              <li>
+                <a class="index-row" href={post.url}>
+                  <span class="index-title">
+                    {post.frontmatter.title.trim()}
+                  </span>
+                  <time class="num">
+                    {formatDate(post.frontmatter.pubDate)}
+                  </time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
 
     <nav class="pagination" aria-label="Pagination">
-      {
-        page.url.prev ? (
-          <a class="btn btn--secondary" href={page.url.prev}>
-            Newer posts
-          </a>
-        ) : (
-          <span />
-        )
-      }
+      {page.url.prev ? (
+        <a class="btn btn--secondary" href={page.url.prev}>
+          Newer posts
+        </a>
+      ) : (
+        <span />
+      )}
       <span class="pagination-status num">
         Page {page.currentPage} of {page.lastPage}
       </span>
-      {
-        page.url.next ? (
-          <a class="btn btn--secondary" href={page.url.next}>
-            Older posts
-          </a>
-        ) : (
-          <span />
-        )
-      }
+      {page.url.next ? (
+        <a class="btn btn--secondary" href={page.url.next}>
+          Older posts
+        </a>
+      ) : (
+        <span />
+      )}
     </nav>
-
-    <p class="back-portfolio">
-      <a class="inline-link" href="/">Back to portfolio</a>
-    </p>
   </main>
 
   <Footer />
 </Base>
 
 <style>
-  .writing-header {
+  .writing-title {
+    text-wrap: balance;
     padding: var(--space-2xl) 0 var(--space-xl);
   }
-  .writing-intro {
-    margin-top: var(--space-md);
-    color: var(--color-ink-2);
-  }
-  .writing-index {
-    padding-top: 0;
-  }
-  .index-row {
+  .year {
     display: grid;
-    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) minmax(0, 12rem);
+    grid-template-columns: minmax(0, 4rem) minmax(0, 1fr);
     gap: var(--gap-columns);
-    align-items: baseline;
-    padding: var(--space-lg) var(--space-xs);
-    border-bottom: var(--rule-hair) solid var(--color-rule);
-    text-decoration: none;
-    transition: background-color var(--dur-short) var(--ease-out);
+    padding: var(--space-md) 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
   }
-  .index-row:hover {
-    background: var(--color-paper-2);
-  }
-  .index-row time {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
+  .year h2 {
+    padding: var(--space-xs) 0;
+    font-size: var(--text-md);
     font-weight: 500;
-    font-variation-settings: "opsz" 12;
+    font-variation-settings: 'opsz' 12;
+    line-height: 1.4;
     color: var(--color-muted);
   }
-  .index-copy {
-    min-width: 0;
+  .year ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .index-copy h2 {
-    font-size: var(--text-title);
-    line-height: 1.15;
-    color: var(--color-ink);
-    overflow-wrap: break-word;
-    min-width: 0;
-    text-wrap: balance;
-  }
-  .index-copy p {
-    margin-top: var(--space-xs);
-    font-size: var(--text-md);
-    line-height: 1.55;
-    color: var(--color-ink-2);
-  }
-  .index-tags {
-    justify-self: end;
-    text-align: right;
+  .index-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding: var(--space-xs) 0;
     font-family: var(--font-display);
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
     font-weight: 500;
-    font-variation-settings: "opsz" 12;
+    font-variation-settings: 'opsz' 12;
+    line-height: 1.4;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .index-title {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .index-row:hover .index-title {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+  }
+  .index-row time {
+    flex-shrink: 0;
+    font-size: var(--text-sm);
     color: var(--color-muted);
   }
   .pagination {
@@ -157,7 +149,7 @@ const formatDate = (date: string | Date) =>
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: var(--space-md);
-    margin-top: var(--space-2xl);
+    margin-top: var(--space-xl);
   }
   .pagination > :first-child {
     justify-self: start;
@@ -169,27 +161,13 @@ const formatDate = (date: string | Date) =>
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: 500;
-    font-variation-settings: "opsz" 12;
+    font-variation-settings: 'opsz' 12;
     color: var(--color-muted);
   }
-  .back-portfolio {
-    margin-top: var(--space-xl);
-  }
-  .inline-link {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-ink);
-  }
-  @media (max-width: 52rem) {
-    .index-row {
+  @media (max-width: 32rem) {
+    .year {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-xs);
-    }
-    .index-tags {
-      justify-self: start;
-      text-align: left;
+      gap: 0;
     }
   }
 </style>

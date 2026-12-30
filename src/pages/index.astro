@@ -18,20 +18,19 @@ const writing = [
     slug: 'loomca-compras-con-asistentes-de-ia-y-control-humano',
     title: 'Loomca: AI assistants powered by your business information',
     description:
-      'Loomca lets you create AI assistants that answer customer questions using business information, PDFs, and web pages, through a chat you can share by link or embed on your website.',
+      'Loomca lets you create AI assistants from your own documents.',
   },
   {
     slug: 'estampapaya-disenar-productos-personalizados-3d',
     title:
       'EstampaPaya: design custom products in 3D before requesting a quote',
-    description:
-      'How I built EstampaPaya, a platform connecting customers and print shops through interactive 3D configurators and more precise quote requests.',
+    description: 'How I built EstampaPaya, a 3D configurator for print shops.',
   },
   {
     slug: 'api-iamjuliand-servicios-autonomos-con-pagos-x402',
     title: 'api.iamjuliand.com: autonomous services with x402 payments',
     description:
-      'Introducing api.iamjuliand.com, an API for technical audits and agent workflow red teaming that automatically settles each use through x402 V2 on Base.',
+      'Introducing api.iamjuliand.com, an API that agents pay per use.',
   },
 ]
   .map(({ slug, ...copy }) => {
@@ -66,8 +65,13 @@ const structuredData = [
           Senior Product Engineer building AI-powered tools and interactive
           software.
         </p>
+        <p class="hero-facts hero-beat" style="--i: 1">
+          10 years shipping web software. Remote from Bogotá, Colombia.
+        </p>
         <div class="hero-actions hero-beat" style="--i: 2">
-          <a class="btn btn--primary" href="#projects">Explore my work</a>
+          <a class="btn btn--primary" href="#projects">
+            Explore my work
+          </a>
           <a
             class="btn btn--secondary"
             href="https://www.linkedin.com/in/juliandavidmr/"
@@ -76,81 +80,35 @@ const structuredData = [
           </a>
         </div>
       </div>
-
-      <aside
-        class="hero-folio hero-beat"
-        style="--i: 2"
-        aria-label="Engineer profile"
-      >
-        <div class="folio-lead">
-          <span class="folio-figure num">10</span>
-          <div class="folio-heading">
-            <strong class="folio-label">Years shipping web software</strong>
-            <span class="folio-sub">100% remote · Bogotá, Colombia (UTC-5)</span>
-          </div>
-        </div>
-        <dl class="folio-rows">
-          <div>
-            <dt>Focus</dt>
-            <dd>AI tools, interactive products, and frontend systems</dd>
-          </div>
-          <div>
-            <dt>Stack</dt>
-            <dd>
-              TypeScript, React, Astro, Node.js, Bun, Python, AI Agents, MCP,
-              WebAssembly
-            </dd>
-          </div>
-          <div>
-            <dt>Availability</dt>
-            <dd>Open to remote Senior Product Engineer roles</dd>
-          </div>
-        </dl>
-      </aside>
     </section>
 
     <section
       id="projects"
-      class="projects-section opens"
+      class="projects-section"
       aria-labelledby="projects-title"
     >
-      <div class="section-heading">
-        <h2 id="projects-title">Selected projects</h2>
-        <p class="lead">Independent work. Real things to explore.</p>
-      </div>
+      <h2 id="projects-title">Selected projects</h2>
       <ProjectGallery />
     </section>
 
-    <section class="profile opens" aria-labelledby="profile-title">
-      <h2 id="profile-title">Curiosity, built into something useful</h2>
-      <div class="profile-copy">
-        <p>
-          My projects explore how people find information, shape ideas, and
-          interact with software. AI is part of that work, not a reason to lose
-          sight of the person using it.
-        </p>
-        <p>
-          I write about what I build, the decisions behind it, and what I would
-          do differently.
-        </p>
-        <a class="inline-link" href="/about/">More about me</a>
-      </div>
-    </section>
-
-    <section id="writing" class="writing-section" aria-labelledby="writing-title">
+    <section
+      id="writing"
+      class="writing-section"
+      aria-labelledby="writing-title"
+    >
       <div class="section-heading">
-        <h2 id="writing-title">Behind the projects</h2>
-        <a class="inline-link" href="/posts/">All writing</a>
+        <h2 id="writing-title">Writing</h2>
+        <a class="inline-link" href="/posts/">
+          All writing
+        </a>
       </div>
       <div class="writing-list">
-        {
-          writing.map((post) => (
-            <a class="writing-row" href={post.url}>
-              <h3>{post.title}</h3>
-              <p>{post.description}</p>
-            </a>
-          ))
-        }
+        {writing.map((post) => (
+          <a class="writing-row" href={post.url}>
+            <h3>{post.title}</h3>
+            <p>{post.description}</p>
+          </a>
+        ))}
       </div>
     </section>
   </main>
@@ -159,14 +117,7 @@ const structuredData = [
 
 <style>
   .stage-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--gap-columns);
-    align-items: end;
-    padding: var(--space-xl) 0 var(--space-lg);
-  }
-  .hero-main {
-    min-width: 0;
+    padding: var(--space-2xl) 0;
   }
   .hero-beat {
     transition:
@@ -182,7 +133,13 @@ const structuredData = [
   }
   .hero-copy {
     margin-top: var(--space-md);
+    max-width: none;
     color: var(--color-ink-2);
+  }
+  .hero-facts {
+    margin-top: var(--space-xs);
+    font-size: var(--text-md);
+    color: var(--color-muted);
   }
   .hero-actions {
     display: flex;
@@ -190,187 +147,43 @@ const structuredData = [
     gap: var(--space-sm);
     margin-top: var(--space-lg);
   }
-  .hero-folio {
-    min-width: 0;
-    border-left: var(--rule-hair) solid var(--color-rule);
-    padding-left: var(--space-xl);
-  }
-  .folio-lead {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    padding-bottom: var(--space-md);
-    border-bottom: var(--rule-hair) solid var(--color-rule-2);
-  }
-  .folio-figure {
-    font-family: var(--font-display);
-    font-size: var(--text-display-s);
-    font-weight: var(--display-weight);
-    font-variation-settings: "wdth" 75, "opsz" 96;
-    line-height: 1;
-    color: var(--color-ink);
-    flex-shrink: 0;
-  }
-  .folio-heading {
-    min-width: 0;
-    display: grid;
-    gap: var(--space-3xs);
-  }
-  .folio-label {
-    font-family: var(--font-display);
-    font-size: var(--text-md);
-    font-weight: 600;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-ink);
-  }
-  .folio-sub {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-muted);
-  }
-  .folio-rows {
-    margin: 0;
-  }
-  .folio-rows > div {
-    display: grid;
-    grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
-    gap: var(--space-xs) var(--gap-columns);
-    padding: var(--space-md) 0;
-    border-bottom: var(--rule-hair) solid var(--color-rule);
-    align-items: baseline;
-  }
-  .folio-rows > div:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .folio-rows dt {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-ink);
-  }
-  .folio-rows dd {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: var(--text-md);
-    line-height: 1.45;
-    color: var(--color-ink-2);
-  }
-  .projects-section {
-    margin-top: var(--space-md);
-  }
-  .section-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--gap-columns);
-    align-items: baseline;
+  h2 {
     margin-bottom: var(--space-lg);
   }
-  .section-heading p,
-  .section-heading > a {
-    justify-self: start;
-  }
-  .section-heading p {
-    align-self: center;
-    font-size: var(--text-sm);
-    line-height: 1.45;
-    max-width: 28ch;
-    color: var(--color-muted);
-  }
-  .inline-link {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-ink);
-    text-decoration-color: var(--color-rule-2);
-    text-underline-offset: 0.25em;
-  }
-  .inline-link:hover {
-    text-decoration-color: var(--color-accent);
-  }
-  .profile {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--gap-columns);
+  .writing-section {
     margin-top: var(--section-gap);
   }
-  .profile-copy {
-    display: grid;
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     gap: var(--space-md);
-    justify-items: start;
-  }
-  .profile-copy p {
-    font-size: var(--text-lead);
-    line-height: 1.5;
-    color: var(--color-ink-2);
-  }
-  .writing-section {
-    margin-top: var(--section-gap-l);
-    padding-top: var(--space-lg);
-    border-top: var(--rule-hair) solid var(--color-rule-2);
-  }
-  .writing-section .section-heading {
-    margin-bottom: var(--space-xl);
-  }
-  .writing-list {
-    border-top: var(--rule-hair) solid var(--color-rule);
   }
   .writing-row {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--gap-columns);
-    align-items: baseline;
-    padding: var(--space-lg) 0;
-    border-bottom: var(--rule-hair) solid var(--color-rule);
+    display: block;
+    padding: var(--space-md) 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
     text-decoration: none;
-    transition: background-color var(--dur-short) var(--ease-out);
-  }
-  .writing-row:hover {
-    background: var(--color-paper-2);
   }
   .writing-row h3 {
-    color: var(--color-ink);
+    max-width: none;
+    font-size: var(--text-lg);
+  }
+  .writing-row:hover h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
   .writing-row p {
+    margin-top: var(--space-2xs);
     color: var(--color-muted);
     font-size: var(--text-md);
-    line-height: 1.55;
+    line-height: 1.45;
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-beat {
       transition: none;
-    }
-  }
-  @media (max-width: 60rem) {
-    .stage-hero,
-    .section-heading,
-    .profile,
-    .writing-row {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .stage-hero {
-      padding: var(--space-lg) 0;
-    }
-    .hero-folio {
-      border-left: 0;
-      border-top: var(--rule-hair) solid var(--color-rule);
-      padding-left: 0;
-      padding-top: var(--space-lg);
-    }
-    .section-heading {
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-    }
-  }
-  @media (max-width: 36rem) {
-    .folio-rows > div {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-xs);
     }
   }
 </style>

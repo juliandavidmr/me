@@ -22,48 +22,48 @@ import { CONTACT_EMAIL, deadProjects } from '@/utils/Projects';
     </header>
 
     <section class="dead-list opens" aria-label="Discontinued projects">
-      {
-        deadProjects.map((project) => (
-          <article class="dead-entry">
-            <div class="dead-head">
-              <h2>{project.name}</h2>
-              <p class="dead-meta">{project.category}</p>
-            </div>
-            <div class="dead-body">
-              <p class="dead-description">{project.description}</p>
-              <dl class="dead-details">
+      {deadProjects.map((project) => (
+        <article class="dead-entry">
+          <div class="dead-head">
+            <h2>{project.name}</h2>
+            <p class="dead-meta">{project.category}</p>
+          </div>
+          <div class="dead-body">
+            <p class="dead-description">{project.description}</p>
+            <dl class="dead-details">
+              <div>
+                <dt>Why it ended</dt>
+                <dd>{project.reason}</dd>
+              </div>
+              {project.domainForSale && project.domain && (
                 <div>
-                  <dt>Why it ended</dt>
-                  <dd>{project.reason}</dd>
+                  <dt>Domain</dt>
+                  <dd>
+                    {project.domain} is for sale. Contact me at{' '}
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Domain inquiry: ${project.domain}`)}`}
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                    .
+                  </dd>
                 </div>
-                {project.domainForSale && project.domain && (
-                  <div>
-                    <dt>Domain</dt>
-                    <dd>
-                      {project.domain} is for sale. Contact me at{' '}
-                      <a
-                        href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Domain inquiry: ${project.domain}`)}`}
-                      >
-                        {CONTACT_EMAIL}
-                      </a>
-                      .
-                    </dd>
-                  </div>
-                )}
-              </dl>
-              {project.postHref && (
-                <p class="dead-post">
-                  <a href={project.postHref}>Read the original write-up</a>
-                </p>
               )}
-            </div>
-          </article>
-        ))
-      }
+            </dl>
+            {project.postHref && (
+              <p class="dead-post">
+                <a href={project.postHref}>Read the original write-up</a>
+              </p>
+            )}
+          </div>
+        </article>
+      ))}
     </section>
 
     <p class="back-portfolio">
-      <a class="inline-link" href="/">Back to portfolio</a>
+      <a class="inline-link" href="/">
+        Back to portfolio
+      </a>
     </p>
   </main>
   <Footer />
@@ -82,8 +82,8 @@ import { CONTACT_EMAIL, deadProjects } from '@/utils/Projects';
   }
   .dead-entry {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--gap-columns);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
     align-items: start;
     padding: var(--space-xl) 0;
     border-bottom: var(--rule-hair) solid var(--color-rule);
@@ -103,7 +103,7 @@ import { CONTACT_EMAIL, deadProjects } from '@/utils/Projects';
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: 500;
-    font-variation-settings: "opsz" 12;
+    font-variation-settings: 'opsz' 12;
     color: var(--color-muted);
   }
   .dead-body {
@@ -130,7 +130,7 @@ import { CONTACT_EMAIL, deadProjects } from '@/utils/Projects';
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: 600;
-    font-variation-settings: "opsz" 12;
+    font-variation-settings: 'opsz' 12;
     color: var(--color-ink);
   }
   .dead-details dd {
@@ -149,7 +149,7 @@ import { CONTACT_EMAIL, deadProjects } from '@/utils/Projects';
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: 500;
-    font-variation-settings: "opsz" 12;
+    font-variation-settings: 'opsz' 12;
     color: var(--color-ink);
   }
   .back-portfolio {
@@ -159,7 +159,7 @@ import { CONTACT_EMAIL, deadProjects } from '@/utils/Projects';
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: 500;
-    font-variation-settings: "opsz" 12;
+    font-variation-settings: 'opsz' 12;
     color: var(--color-ink);
   }
   @media (max-width: 60rem) {

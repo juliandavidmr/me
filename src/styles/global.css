@@ -1,9 +1,11 @@
-/* Hallmark · shape: Bento Grid · genre: editorial · theme: Editorial (deal 1/3, seed personal-portfolio-writing-journal-db30·bbc8757e·2026-12-11·r0) · redesign: full
- * hero: Banner (/), Banner (/posts/), Long Document (/[year]/[month]/[slug]/) · nav: slab · footer: colophon block · imagery: user project screenshots 6 · signature: Unboxed Editorial folio beside Julian David Mora Ramos opening directly into the compact 2-up featured projects row
+/* Hallmark · shape: Index-First · genre: editorial · theme: Editorial (deal 1/3, seed personal-portfolio-writing-journal-db30·bbc8757e·2026-12-11·r0) · redesign: full
+ * hero: Letter (/), Index-First (/posts/), Long Document (/[year]/[month]/[slug]/) · nav: edge-aligned · footer: one line · imagery: user project screenshots 7 · signature: one 720px column where the project screenshots carry the page
  * axes: light/display-condensed/chromatic-green · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · removed redundant name and role copy and unboxed the right profile panel into an open hairline-ruled Editorial folio */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · one narrow column, hairlines only, one line of copy per item */
 /* Hallmark · reworded "I’m Julian. I build AI-powered tools and interactive products, from the first idea to a working experience." to "Senior Product Engineer building AI-powered tools and interactive software." · removes duplicate name and redundant role per owner feedback */
 /* Hallmark · reworded "AI is part of that work—not a reason to lose sight of the person using it." to "AI is part of that work, not a reason to lose sight of the person using it." · 19 removes the em-dash */
+/* Hallmark · dropped the hero folio, the "Curiosity, built into something useful" section, footer blurbs, post author/topics/colophon and index descriptions · the user asked for less text */
+/* Hallmark · dropped /about/ (home section link; it stays in the nav), profile-title, and the Audio Split, News Verifier, Open Game Arena and Vocabulary Maze links on /about/ (they stay on /projects/) · the user asked for less text */
 /* Hallmark · dismissed 49b · next and previous article links in BasePost carry real post titles that wrap naturally */
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
@@ -86,8 +88,26 @@
 }
 
 .opens {
-  border-top: var(--rule-heavy) solid var(--color-ink);
+  border-top: var(--rule-hair) solid var(--color-rule);
   padding-top: var(--space-lg);
+}
+
+/* Unlayered so it beats Tailwind's own `container` utility and its breakpoints. */
+.container {
+  max-width: var(--container);
+}
+
+/* Interactive tools need more room than the reading column. */
+.tool-frame {
+  --container: var(--container-tool);
+}
+
+.inline-link {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variation-settings: "opsz" 12;
+  color: var(--color-ink);
 }
 
 .well {

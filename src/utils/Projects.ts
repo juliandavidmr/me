@@ -14,7 +14,10 @@ export interface FeaturedProject {
   name: string;
   category: string;
   description: string;
+  summary: string;
+  /** Also the poster when the project has a video. */
   image: string;
+  video?: string;
   alt: string;
   caption: string;
   href: string;
@@ -34,22 +37,25 @@ export interface OtherProject {
 
 export const featuredProjects: FeaturedProject[] = [
   {
-    name: 'Brebify',
-    category: 'Payments, Bre-B QR',
+    name: 'Kiloclip — 3D Route Studio',
+    category: '3D, Maps, Video',
     description:
-      'From a Bre-B alias to a printable counter card. Build a charge in the URL, show the QR, and let the payer scan from their bank app.',
-    image: '/assets/projects/brebify.jpg',
-    alt: 'Brebify public website with a 3D Bre-B payment counter card and charge form',
-    caption: 'Public website, captured from brebify.com',
-    href: 'https://brebify.com/',
-    demo: 'https://brebify.com/',
-    stack: ['Payments', 'Bre-B QR', '3D'],
+      'Turn a GPX track or a trip planned stop by stop into an animated 3D route. Customize the camera, terrain, and overlays, then export an MP4 video.',
+    summary: 'Turn a GPX track into an animated 3D route video.',
+    image: '/assets/videos/kiloclip-alto-de-letras.jpg',
+    video: '/assets/videos/kiloclip-alto-de-letras.mp4',
+    alt: 'Kiloclip demo: a cyclist climbing Alto de Letras on a 3D map with live elevation, slope, and distance',
+    caption: 'Demo video from the Kiloclip blog',
+    href: 'https://www.kiloclip.com/',
+    demo: 'https://www.kiloclip.com/',
+    stack: ['3D', 'GPX', 'Video Export'],
   },
   {
     name: 'EstampaPaya',
     category: '3D, Product customization',
     description:
       'From an idea to a clearer quote. A 3D configurator that helps people visualize personalized products before contacting a print workshop.',
+    summary: 'See custom products in 3D before asking for a quote.',
     image: '/assets/projects/estampapaya.jpg',
     alt: 'EstampaPaya 3D T-shirt configurator with product and design controls',
     caption: 'Public configurator, no uploaded customer design',
@@ -58,16 +64,17 @@ export const featuredProjects: FeaturedProject[] = [
     stack: ['Astro', '3D', 'Web Configurator'],
   },
   {
-    name: 'Kiloclip — 3D Route Studio',
-    category: '3D, Maps, Video',
+    name: 'Brebify',
+    category: 'Payments, Bre-B QR',
     description:
-      'Turn a GPX track or a trip planned stop by stop into an animated 3D route. Customize the camera, terrain, and overlays, then export an MP4 video.',
-    image: '/assets/projects/kiloclip.svg',
-    alt: 'Illustration of an animated route winding over layered mountain terrain',
-    caption: 'Illustrative route preview',
-    href: 'https://www.kiloclip.com/',
-    demo: 'https://www.kiloclip.com/',
-    stack: ['3D', 'GPX', 'Video Export'],
+      'From a Bre-B alias to a printable counter card. Build a charge in the URL, show the QR, and let the payer scan from their bank app.',
+    summary: 'Turn a Bre-B alias into a printable QR counter card.',
+    image: '/assets/projects/brebify.jpg',
+    alt: 'Brebify public website with a 3D Bre-B payment counter card and charge form',
+    caption: 'Public website, captured from brebify.com',
+    href: 'https://brebify.com/',
+    demo: 'https://brebify.com/',
+    stack: ['Payments', 'Bre-B QR', '3D'],
   },
 ];
 

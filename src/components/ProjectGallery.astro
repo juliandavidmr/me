@@ -2,18 +2,31 @@
 import { featuredProjects, otherProjects } from '@/utils/Projects';
 ---
 
-<div class="featured-projects">
-  {
-    featuredProjects.map((project, index) => (
-      <article class="featured-project" data-project={project.name}>
-        <figure>
-          <a
-            class="project-frame photo-frame"
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View ${project.name}`}
-          >
+<div class="project-grid">
+  {featuredProjects.map((project, index) => (
+    <article class="project" data-project={project.name}>
+      <figure>
+        <a
+          class="project-frame photo-frame"
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${project.name}`}
+        >
+          {project.video ? (
+            <video
+              src={project.video}
+              poster={project.image}
+              aria-label={project.alt}
+              width="960"
+              height="540"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-project-video
+            />
+          ) : (
             <img
               src={project.image}
               alt={project.alt}
@@ -22,68 +35,120 @@ import { featuredProjects, otherProjects } from '@/utils/Projects';
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchpriority={index === 0 ? 'high' : undefined}
             />
-            <span class="project-view-btn" aria-hidden="true">
-              View ↗
-            </span>
+          )}
+          <span class="project-view-btn" aria-hidden="true">
+            View ↗
+          </span>
+        </a>
+        <figcaption>
+          <a class="project-name" href={project.demo}>
+            <h3>{project.name}</h3>
           </a>
-          <figcaption>
-            <a href={project.demo}>{project.caption}</a>
-          </figcaption>
-        </figure>
-        <h3>
-          <a href={project.href}>{project.name}</a>
-        </h3>
-        <p class="project-description">{project.description}</p>
-        <div class="project-foot">
-          <span class="project-meta">{project.category}</span>
-          <div class="project-links">
-            {project.href !== project.demo && (
-              <a href={project.href}>Case study</a>
-            )}
-            <a href={project.demo}>Visit website</a>
-          </div>
-        </div>
-      </article>
-    ))
-  }
+          {project.href !== project.demo && (
+            <a class="project-case" href={project.href}>
+              Case study
+            </a>
+          )}
+          {project.video && (
+            <button
+              class="video-toggle"
+              type="button"
+              aria-label={`Play ${project.name} demo`}
+              data-video-toggle
+              hidden
+            >
+              Play
+            </button>
+          )}
+        </figcaption>
+      </figure>
+      <p class="project-summary">{project.summary}</p>
+    </article>
+  ))}
+  {otherProjects.map((project) => (
+    <a class="project" href={project.href} data-project={project.name}>
+      <div class="project-frame photo-frame">
+        <img
+          src={project.image}
+          alt={project.alt}
+          width="1200"
+          height="675"
+          loading="lazy"
+        />
+      </div>
+      <h3>{project.name}</h3>
+      <p class="project-summary">{project.description}</p>
+    </a>
+  ))}
 </div>
 
-<h3 class="more-heading">More to explore</h3>
-<div class="project-grid">
-  {
-    otherProjects.map((project) => (
-      <a class="small-project" href={project.href} data-project={project.name}>
-        <div class="small-image photo-frame">
-          <img
-            src={project.image}
-            alt={project.alt}
-            width="1200"
-            height="675"
-            loading="lazy"
-          />
-        </div>
-        <div class="small-body">
-          <h4>{project.name}</h4>
-          <p class="small-description">{project.description}</p>
-          <span class="project-meta">{project.category}</span>
-        </div>
-      </a>
-    ))
-  }
-</div>
+<script>
+  let observer: IntersectionObserver | undefined;
+
+  const setup = () => {
+    observer?.disconnect();
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Videos the visitor paused stay paused when they scroll back.
+    const stopped = new WeakSet<Element>();
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          const video = target as HTMLVideoElement;
+          if (!isIntersecting) video.pause();
+          else if (!stopped.has(video)) video.play().catch(() => {});
+        });
+      },
+      { threshold: 0.4 },
+    );
+
+    document
+      .querySelectorAll<HTMLVideoElement>('[data-project-video]')
+      .forEach((video) => {
+        const toggle = video
+          .closest('figure')
+          ?.querySelector<HTMLButtonElement>('[data-video-toggle]');
+        if (!toggle) return;
+        const name =
+          video.closest<HTMLElement>('[data-project]')?.dataset.project;
+        const sync = () => {
+          const action = video.paused ? 'Play' : 'Pause';
+          toggle.textContent = action;
+          toggle.setAttribute('aria-label', `${action} ${name} demo`);
+        };
+        toggle.hidden = false;
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+        toggle.addEventListener('click', () => {
+          if (video.paused) {
+            stopped.delete(video);
+            video.play().catch(() => {});
+          } else {
+            stopped.add(video);
+            video.pause();
+          }
+        });
+        if (reduced.matches) stopped.add(video);
+        observer?.observe(video);
+      });
+  };
+
+  document.addEventListener('astro:page-load', setup);
+</script>
 
 <style>
-  .featured-projects {
+  .project-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap-columns);
+    gap: var(--space-xl) var(--gap-columns);
   }
-  .featured-project {
-    display: flex;
-    flex-direction: column;
+  .project {
+    display: block;
     min-width: 0;
-    padding-top: var(--space-md);
-    border-top: var(--rule-hair) solid var(--color-rule-2);
+    text-decoration: none;
+  }
+  .project:first-child {
+    grid-column: 1 / -1;
   }
   figure {
     margin: 0;
@@ -93,201 +158,92 @@ import { featuredProjects, otherProjects } from '@/utils/Projects';
     position: relative;
     display: block;
     overflow: hidden;
-    background: var(--color-frame);
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--space-sm);
+    background: var(--color-frame-light);
     text-decoration: none;
   }
-  .project-frame::after {
-    content: '';
+  .project-frame img,
+  .project-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .project-view-btn {
     position: absolute;
-    inset: 0;
-    background: color-mix(in oklab, var(--color-ink) 32%, transparent);
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-variation-settings: 'opsz' 12;
+    line-height: 1;
+    white-space: nowrap;
     opacity: 0;
     transition: opacity var(--dur-short) var(--ease-out);
     pointer-events: none;
   }
-  .project-view-btn {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 1;
-    transform: translate(-50%, calc(-50% + 4px));
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 var(--space-lg);
-    background: var(--color-paper);
-    color: var(--color-ink);
-    border: var(--rule-hair) solid var(--color-ink);
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    font-variation-settings: "opsz" 12;
-    line-height: 1;
-    white-space: nowrap;
-    opacity: 0;
-    transition:
-      opacity var(--dur-short) var(--ease-out),
-      transform var(--dur-short) var(--ease-out),
-      background-color var(--dur-micro) var(--ease-out),
-      color var(--dur-micro) var(--ease-out);
-    pointer-events: none;
-  }
-  .project-frame:hover::after,
-  .project-frame:focus-visible::after {
-    opacity: 1;
-  }
   .project-frame:hover .project-view-btn,
   .project-frame:focus-visible .project-view-btn {
     opacity: 1;
-    transform: translate(-50%, -50%);
-  }
-  .project-frame:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .project-frame::after,
-    .project-view-btn {
-      transition: opacity var(--dur-short) linear;
-    }
-    .project-view-btn {
-      transform: translate(-50%, -50%);
-    }
-  }
-  figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1272 / 716;
-    object-fit: contain;
   }
   figcaption {
-    margin-top: var(--space-xs);
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-  }
-  h3 {
-    margin: var(--space-md) 0 0;
-    font-size: var(--text-2xl);
-    line-height: 1.02;
-    overflow-wrap: break-word;
-    min-width: 0;
-    text-wrap: balance;
-  }
-  h3 a {
-    text-decoration: none;
-  }
-  h3 a:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-  }
-  .project-description {
-    margin-top: var(--space-xs);
-    font-size: var(--text-md);
-    line-height: 1.5;
-    color: var(--color-ink-2);
-  }
-  .project-foot {
-    margin-top: auto;
-    padding-top: var(--space-md);
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: var(--space-xs) var(--space-md);
+    gap: var(--space-2xs) var(--space-md);
   }
-  .project-meta {
+  .project-name {
+    min-width: 0;
+    text-decoration: none;
+  }
+  .project-case {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .video-toggle {
+    padding: var(--space-2xs) 0;
+    border: 0;
+    background: none;
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: 500;
-    font-variation-settings: "opsz" 12;
+    font-variation-settings: 'opsz' 12;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  .video-toggle:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+  h3 {
+    font-size: var(--text-title);
+  }
+  .project-name:hover h3,
+  a.project:hover h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .project-summary {
+    margin-top: var(--space-2xs);
+    font-size: var(--text-md);
+    line-height: 1.45;
     color: var(--color-muted);
   }
-  .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    font-variation-settings: "opsz" 12;
-    color: var(--color-ink);
-  }
-  .project-links a:first-child {
-    text-decoration-color: var(--color-accent);
-  }
-  .more-heading {
-    margin: var(--space-xl) 0 var(--space-md);
-    padding-top: var(--space-md);
-    border-top: var(--rule-hair) solid var(--color-rule-2);
-    font-size: var(--text-title);
-    overflow-wrap: break-word;
-    min-width: 0;
-    text-wrap: balance;
-  }
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-md) var(--gap-columns);
-  }
-  .small-project {
-    display: grid;
-    grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
-    gap: var(--space-md);
-    align-items: center;
-    padding: var(--space-sm) var(--space-xs);
-    border-bottom: var(--rule-hair) solid var(--color-rule);
-    text-decoration: none;
-    min-width: 0;
-    transition: background-color var(--dur-short) var(--ease-out);
-  }
-  .small-project:hover {
-    background: var(--color-paper-2);
-  }
-  .small-image {
-    overflow: hidden;
-    background: var(--color-frame-light);
-    aspect-ratio: 16 / 9;
-  }
-  .small-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-  .small-body {
-    min-width: 0;
-  }
-  h4 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: var(--display-weight);
-    font-variation-settings: "wdth" 75, "opsz" 96;
-    letter-spacing: var(--tracking-display);
-    line-height: 1.1;
-    color: var(--color-ink);
-    overflow-wrap: break-word;
-    min-width: 0;
-    text-wrap: balance;
-  }
-  .small-description {
-    margin: var(--space-3xs) 0 var(--space-2xs);
-    font-size: var(--text-sm);
-    line-height: 1.45;
-    color: var(--color-ink-2);
-  }
-  @media (max-width: 60rem) {
-    .featured-projects,
+  @media (max-width: 32rem) {
     .project-grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @media (max-width: 32rem) {
-    .small-project {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-sm);
+      gap: var(--space-xl);
     }
   }
 </style>

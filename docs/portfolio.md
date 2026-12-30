@@ -1,7 +1,7 @@
 # Portfolio homepage
 
 The homepage targets AI Product Engineer roles. Projects are independent work,
-not employment history. Brebify leads, followed by Loomca and EstampaPaya.
+not employment history. Kiloclip leads, followed by EstampaPaya and Brebify.
 Smaller projects, including the weekend Open Game Arena, remain in the secondary
 visual gallery. Home and `/projects/` share the catalog in `src/utils/Projects.ts`.
 
@@ -38,5 +38,6 @@ No dependencies were added or upgraded.
 
 Featured projects (`Brebify` and `EstampaPaya`) render their static screenshots from `public/assets/projects/` inside a link that reveals a `"View ↗"` button on hover or keyboard focus to open the live website in a new tab. External iframes were removed so initial page loads stay fast and reliable.
 
-Kiloclip uses an original illustrative route cover (not a screenshot or a real map).
-It links to the public 3D studio; no private GPX, photos or location data are used.
+Kiloclip plays its own Alto de Letras demo from the Kiloclip blog, self-hosted in
+`public/assets/videos/` with its poster. It plays only while on screen, can be
+paused, and stays on the poster under reduced motion. It links to the public 3D studio; no private GPX, photos or location data are used.
