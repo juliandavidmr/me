@@ -29,6 +29,7 @@ export const personSchema = (): JsonLd => ({
   sameAs: [
     'https://github.com/juliandavidmr',
     'https://www.linkedin.com/in/juliandavidmr/',
+    'https://claude.ai/u/iamjuliand',
   ],
   knowsAbout: [
     'AI Product Engineering',

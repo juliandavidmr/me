@@ -14,6 +14,7 @@
 - Website: https://iamjuliand.com/
 - GitHub: https://github.com/juliandavidmr
 - LinkedIn: https://www.linkedin.com/in/juliandavidmr/
+- Claude: https://claude.ai/u/iamjuliand
 - RSS: https://iamjuliand.com/rss.xml
 
 ## Key Pages

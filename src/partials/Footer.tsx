@@ -47,6 +47,13 @@ const Footer = () => (
           >
             LinkedIn
           </a>
+          <a
+            className="whitespace-nowrap"
+            href="https://claude.ai/u/iamjuliand"
+            rel="me noopener noreferrer"
+          >
+            Claude
+          </a>
           <a className="whitespace-nowrap" href="/rss.xml">
             RSS
           </a>
