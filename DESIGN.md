@@ -6,6 +6,7 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
 - Genre: editorial
 - Shape of the first page: Index-First, one column
 - Theme: Editorial
+- Modes: light and dark, following `prefers-color-scheme`; no toggle
 - Axes: light/display-condensed/chromatic-green · posture: restrained
 
 ## Tokens
@@ -33,6 +34,8 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
   --shadow-card: none;
 }
 ```
+Dark mode re-derives the same roles in one `prefers-color-scheme: dark` block in `tokens.css`. Pages use the roles, never a mode-specific colour.
+
 The spacing scale, the type scale, the easings and the durations are the scaffold's and live in `tokens.css`.
 
 ## Layout

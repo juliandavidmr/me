@@ -312,6 +312,19 @@ const publicPostUrl = (post?: PostEntry) => post?.url || '/posts/';
     height: auto;
     margin: var(--space-xl) 0;
   }
+  /* Older posts carry light-only colours inline, so dark mode overrides them. */
+  @media (prefers-color-scheme: dark) {
+    .prose-editorial :global([style]:not(.astro-code, .astro-code *, iframe)) {
+      border-color: var(--color-rule) !important;
+      background-color: transparent !important;
+      color: inherit !important;
+      text-shadow: none !important;
+    }
+    .prose-editorial :global(pre:not(.astro-code)) {
+      background-color: var(--color-paper-2) !important;
+      color: var(--color-ink) !important;
+    }
+  }
   .post-footer {
     margin-top: var(--space-2xl);
   }

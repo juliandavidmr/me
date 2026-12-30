@@ -324,9 +324,9 @@ export const MazeBoard = ({
                   'bg-canvas text-ink dark:bg-canvas-dark dark:text-ink-dark',
                 node.type === 'exit' &&
                   'border border-accent bg-accent/15 text-accent shadow-[0_0_0_0.18rem_rgba(255,90,31,0.08)] dark:bg-accent/20 dark:text-accent',
-                isVisited && 'bg-accent text-ink',
+                isVisited && 'bg-accent text-accent-ink',
                 isActive &&
-                  'z-20 scale-110 bg-accent text-ink shadow-[0_0_0_0.35rem_rgba(255,90,31,0.2)]',
+                  'z-20 scale-110 bg-accent text-accent-ink shadow-[0_0_0_0.35rem_rgba(255,90,31,0.2)]',
                 isNextChoice &&
                   'animate-pulse bg-accent/20 text-accent ring-1 ring-accent ring-offset-1 ring-offset-canvas dark:ring-offset-canvas-dark sm:ring-2 sm:ring-offset-2',
                 !canMove && node.type !== 'exit' && 'opacity-45',
@@ -381,7 +381,7 @@ export const MazeBoard = ({
                   'absolute z-30 hidden -translate-y-1/2 rounded-full border border-accent bg-accent/15 px-3.5 py-2 text-xs font-bold uppercase leading-none -tracking-brand text-accent shadow-[0_0_0_0.18rem_rgba(255,90,31,0.08)] transition-[background-color,border-color,color,opacity,transform] sm:block',
                   'focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-canvas dark:bg-accent/20 dark:focus:ring-offset-canvas-dark',
                   isActive &&
-                    'scale-105 bg-accent text-ink shadow-[0_0_0_0.35rem_rgba(255,90,31,0.2)]',
+                    'scale-105 bg-accent text-accent-ink shadow-[0_0_0_0.35rem_rgba(255,90,31,0.2)]',
                   canMove ? 'cursor-pointer' : 'cursor-default',
                 )}
                 type="button"

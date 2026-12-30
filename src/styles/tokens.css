@@ -79,7 +79,7 @@
   --tracking-wide-label: 0em;
 }
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --space-3xs: 2px;
   --space-2xs: 4px;
   --space-xs: 8px;
@@ -127,5 +127,26 @@
     --section-gap: 56px;
     --section-gap-l: 56px;
     --gap-columns: 16px;
+  }
+}
+/* Dark mode follows the operating system. Only the roles that move are listed. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-error: oklch(70% 0.16 27);
+    --color-success: oklch(72% 0.11 150);
+    --color-paper: oklch(16% 0.012 280);
+    --color-paper-2: oklch(20% 0.012 280);
+    --color-paper-3: oklch(24% 0.012 280);
+    --color-ink: oklch(94% 0.007 86);
+    --color-ink-2: oklch(84% 0.008 86);
+    --color-muted: oklch(68% 0.010 80);
+    --color-rule: oklch(30% 0.011 280);
+    --color-rule-2: oklch(52% 0.011 280);
+    --color-accent: oklch(70% 0.115 152);
+    --color-accent-ink: oklch(16% 0.012 280);
+    --color-focus: oklch(74% 0.120 152);
+    --color-frame-light: oklch(20% 0.012 280);
+    --color-canvas: oklch(16% 0.012 280);
+    --color-line: oklch(30% 0.011 280);
   }
 }

@@ -26,13 +26,19 @@ const Navbar = ({ active }: NavbarProps) => (
         href="/"
         aria-label="Julian David home"
       >
-        <img
-          className="size-7 shrink-0"
-          src="/icon-light.svg"
-          alt=""
-          width="28"
-          height="28"
-        />
+        <picture className="shrink-0">
+          <source
+            srcSet="/icon-dark.svg"
+            media="(prefers-color-scheme: dark)"
+          />
+          <img
+            className="size-7"
+            src="/icon-light.svg"
+            alt=""
+            width="28"
+            height="28"
+          />
+        </picture>
         <span className="max-sm:hidden">Julian David</span>
       </a>
       <nav

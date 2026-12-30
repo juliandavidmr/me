@@ -97,7 +97,7 @@ export const ResultPanel = ({
       </div>
 
       <button
-        className="min-h-12 border border-ink bg-ink px-5 text-3xs font-semibold uppercase tracking-nav text-canvas transition-colors hover:bg-accent hover:text-ink dark:border-ink-dark dark:bg-ink-dark dark:text-canvas-dark"
+        className="min-h-12 border border-ink bg-ink px-5 text-3xs font-semibold uppercase tracking-nav text-canvas transition-colors hover:bg-accent hover:text-accent-ink dark:border-ink-dark dark:bg-ink-dark dark:text-canvas-dark"
         type="button"
         onClick={onEnableReminder}
       >
